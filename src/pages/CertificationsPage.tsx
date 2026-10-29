@@ -63,22 +63,9 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ maxWidth: '860px', display: 'flex', flexDirection: 'column', gap: '16px' }}
           >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '11px',
-                color: 'var(--accent-teal)',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                background: 'rgba(2, 132, 199, 0.08)',
-                border: '1px solid rgba(2, 132, 199, 0.22)',
-                padding: '4px 14px',
-                borderRadius: '9999px',
-                width: 'fit-content',
-              }}
-            >
-              OFFICIAL CERTIFIED COMPETENCIES
-            </span>
+            <div className="section-kicker" style={{ width: 'fit-content' }}>
+              <span>[ + ] VERIFICATION LEDGER // 11 ACCREDITED CREDENTIALS</span>
+            </div>
 
             <h1
               style={{
@@ -100,14 +87,14 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = () => {
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginTop: '4px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <CheckCircle2 size={15} color="#0284c7" /> 7 Microsoft Learn Credentials
+              <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={14} color="var(--accent-cyan)" /> 7 Microsoft Learn Credentials
               </span>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <CheckCircle2 size={15} color="#7c3aed" /> 4 Tutedude Applied Specializations
+              <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={14} color="#a78bfa" /> 4 Tutedude Applied Specializations
               </span>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Award size={15} color="#059669" /> 100% Genuine Verified Achievements
+              <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Award size={14} color="var(--accent-emerald)" /> 100% Genuine Verified Achievements
               </span>
             </div>
           </motion.div>
@@ -129,7 +116,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = () => {
             <div style={{ position: 'relative', maxWidth: '520px', width: '100%' }}>
               <Search
                 size={16}
-                color="var(--text-muted)"
+                color="var(--accent-cyan)"
                 style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }}
               />
               <input
@@ -139,24 +126,25 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
                   width: '100%',
-                  background: 'var(--bg-primary)',
-                  border: '1px solid var(--border-subtle)',
+                  background: 'rgba(13, 18, 30, 0.75)',
+                  border: '1px solid rgba(111, 182, 255, 0.18)',
+                  backdropFilter: 'blur(16px)',
                   borderRadius: '9999px',
                   padding: '12px 20px 12px 44px',
                   color: 'var(--text-primary)',
                   fontSize: '13px',
                   fontFamily: 'var(--font-body)',
                   outline: 'none',
-                  boxShadow: 'var(--shadow-xs)',
+                  boxShadow: 'inset 0 1px 3px rgba(0, 0, 0, 0.5)',
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = 'var(--border-focus)';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.15)';
+                  e.target.style.borderColor = 'var(--accent-cyan)';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(111, 182, 255, 0.2)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'var(--border-subtle)';
-                  e.target.style.boxShadow = 'var(--shadow-xs)';
+                  e.target.style.borderColor = 'rgba(111, 182, 255, 0.18)';
+                  e.target.style.boxShadow = 'inset 0 1px 3px rgba(0, 0, 0, 0.5)';
                 }}
               />
               {searchQuery && (
@@ -189,17 +177,18 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = () => {
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
                     style={{
-                      background: isActive ? 'var(--text-primary)' : 'var(--bg-primary)',
-                      border: isActive ? '1px solid var(--text-primary)' : '1px solid var(--border-subtle)',
-                      color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                      background: isActive ? 'linear-gradient(135deg, #6fb6ff, #3b82f6)' : 'rgba(13, 18, 30, 0.65)',
+                      border: isActive ? '1px solid #6fb6ff' : '1px solid rgba(111, 182, 255, 0.14)',
+                      color: isActive ? '#05070c' : 'var(--text-secondary)',
                       borderRadius: '9999px',
                       padding: '8px 18px',
                       fontSize: '12px',
-                      fontWeight: isActive ? 700 : 550,
-                      fontFamily: 'var(--font-heading)',
+                      fontWeight: isActive ? 800 : 550,
+                      fontFamily: 'var(--font-mono)',
+                      letterSpacing: '0.03em',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      boxShadow: isActive ? 'var(--shadow-sm)' : 'none',
+                      boxShadow: isActive ? '0 0 16px rgba(111, 182, 255, 0.4)' : 'none',
                     }}
                   >
                     {cat}

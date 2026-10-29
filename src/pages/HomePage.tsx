@@ -39,16 +39,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // Only the top 2 featured projects for the concise home page
   const featuredProjects = projects.filter((p) => p.isFeatured).slice(0, 2);
 
-  // Exactly 3 featured certificates for Homepage preview:
-  // 1. Flutter — Tutedude (TD-RAMA-FL-1356, 30 July 2026)
-  // 2. Tooling, MCP, and Agent Execution Environments — Microsoft (16 September 2026)
-  // 3. Designing Agent Architecture and SDLC Integration — Microsoft (16 September 2026)
+  // Exactly 3 featured certificates for Homepage preview
   const homeFeaturedCertIds = ['spec-flutter', 'spec-mcp-agent-env', 'spec-agent-sdlc'];
   const previewSpecializations = homeFeaturedCertIds
     .map((id) => specializations.find((s) => s.id === id))
     .filter((s): s is (typeof specializations)[0] => Boolean(s));
 
-  // Hero Scroll-linked Parallax & Move Animations
+  // Hero Scroll-linked Parallax & Movement Animations
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -73,8 +70,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   const heroLeftY = useTransform(smoothProgress, [0, 1], [0, isMobileScreen ? 0 : 75]);
   const heroRightY = useTransform(smoothProgress, [0, 1], [0, isMobileScreen ? 0 : 125]);
-  const heroOpacity = useTransform(smoothProgress, [0, 0.85], [1, 0.15]);
-  const heroScale = useTransform(smoothProgress, [0, 1], [1, 0.95]);
+  const heroOpacity = useTransform(smoothProgress, [0, 0.85], [1, 0.2]);
+  const heroScale = useTransform(smoothProgress, [0, 1], [1, 0.96]);
 
   return (
     <motion.div
@@ -82,13 +79,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       initial="hidden"
       animate="visible"
       className="page-home"
-      style={{ display: 'flex', flexDirection: 'column', gap: '80px' }}
+      style={{ display: 'flex', flexDirection: 'column', gap: '88px' }}
     >
-      {/* ─── 1. HERO SECTION WITH SCROLL REVEAL & 3D SCULPTURE ─── */}
+      {/* ─── 1. HERO SECTION WITH SCROLL REVEAL & TELEMETRY SCULPTURE ─── */}
       <section
         ref={heroRef}
         className="section home-hero-section"
-        style={{ paddingTop: '40px', paddingBottom: '20px', position: 'relative' }}
+        style={{ paddingTop: '48px', paddingBottom: '24px', position: 'relative' }}
         aria-label="Hero"
       >
         <div className="container">
@@ -105,16 +102,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 scale: heroScale,
               }}
             >
-              {/* Refined Status Pill */}
+              {/* Telemetry Status Pill */}
               <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  background: '#ffffff',
-                  border: '1px solid var(--border-subtle)',
-                  boxShadow: 'var(--shadow-xs)',
-                  padding: '6px 16px',
+                  gap: '10px',
+                  background: 'rgba(13, 18, 30, 0.85)',
+                  border: '1px solid rgba(111, 182, 255, 0.24)',
+                  boxShadow: '0 0 20px rgba(111, 182, 255, 0.15)',
+                  padding: '6px 18px',
                   borderRadius: '9999px',
                   width: 'fit-content',
                 }}
@@ -122,15 +119,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <span
                   aria-hidden="true"
                   style={{
-                    width: '8px',
-                    height: '8px',
+                    width: '7px',
+                    height: '7px',
                     borderRadius: '50%',
-                    backgroundColor: '#0284c7',
-                    boxShadow: '0 0 8px rgba(2, 132, 199, 0.5)',
+                    backgroundColor: '#10b981',
+                    boxShadow: '0 0 10px rgba(16, 185, 129, 0.8)',
                   }}
                 />
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', letterSpacing: '0.04em' }}>
-                  SYSTEMS & COMMERCE ARCHITECT
+                <span
+                  style={{
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 700,
+                    color: 'var(--accent-cyan)',
+                    fontFamily: 'var(--font-mono)',
+                    letterSpacing: '0.08em',
+                  }}
+                >
+                  SYS // ACTIVE · SYSTEMS & COMMERCE ARCHITECT
                 </span>
               </div>
 
@@ -138,24 +143,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div>
                 <h1
                   style={{
-                    fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
-                    fontWeight: 900,
+                    fontSize: 'clamp(2.3rem, 4.6vw, 3.8rem)',
+                    fontWeight: 700,
                     fontFamily: 'var(--font-heading)',
-                    letterSpacing: '-0.03em',
-                    lineHeight: 1.1,
+                    letterSpacing: '0.04em',
+                    lineHeight: 1.15,
                     color: 'var(--text-primary)',
-                    marginBottom: '14px',
+                    marginBottom: '16px',
+                    textTransform: 'uppercase',
                   }}
                 >
                   {personalInfo.name}
                   <span
                     style={{
                       display: 'block',
-                      color: 'var(--accent-teal)',
-                      fontSize: 'clamp(1.3rem, 2.4vw, 2rem)',
-                      fontWeight: 750,
-                      marginTop: '8px',
-                      letterSpacing: '-0.02em',
+                      color: 'var(--accent-cyan)',
+                      fontSize: 'clamp(1.2rem, 2.2vw, 1.85rem)',
+                      fontWeight: 600,
+                      marginTop: '10px',
+                      letterSpacing: '0.02em',
+                      textTransform: 'none',
                     }}
                   >
                     Distributed Commerce, Agentic Protocols & Mobile Systems
@@ -164,11 +171,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
                 <p
                   style={{
-                    fontSize: 'clamp(1rem, 1.4vw, 1.18rem)',
+                    fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
                     color: 'var(--text-secondary)',
-                    lineHeight: 1.7,
+                    lineHeight: 1.72,
                     maxWidth: '680px',
-                    fontWeight: 450,
+                    fontWeight: 400,
+                    fontFamily: 'var(--font-body)',
                   }}
                 >
                   I architect resilient digital infrastructure: coordinating multi-application logistics ecosystems,
@@ -183,7 +191,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('/projects', 'projects')}
                   className="btn btn-primary btn-lg"
                 >
-                  Explore Projects <ArrowRight size={16} aria-hidden="true" />
+                  Explore Systems <ArrowRight size={16} aria-hidden="true" />
                 </button>
 
                 <button
@@ -191,7 +199,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('/certifications', 'certifications')}
                   className="btn btn-secondary btn-lg"
                 >
-                  <ShieldCheck size={16} color="#0284c7" aria-hidden="true" /> 11 Verified Credentials
+                  <ShieldCheck size={16} color="#6fb6ff" aria-hidden="true" /> 11 Verified Credentials
                 </button>
 
                 <a
@@ -205,7 +213,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </motion.div>
 
-            {/* Right: Interactive 3D Hero Sculpture */}
+            {/* Right: Interactive Telemetry Hero Sculpture */}
             <motion.div
               variants={itemVariants}
               style={{
@@ -223,7 +231,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* ─── 2. CONCISE ABOUT PREVIEW ─── */}
+      {/* ─── 2. CONCISE ABOUT PREVIEW (SELENE Deep Glass Console) ─── */}
       <section className="section" style={{ padding: '0 0' }} aria-label="About Preview">
         <div className="container">
           <motion.div
@@ -231,34 +239,69 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="liquid-glass-card liquid-glass-tier-interactive home-about-card"
             style={{
-              borderRadius: 'var(--radius-card)',
+              borderRadius: 'var(--radius-card-lg)',
+              background: 'rgba(13, 18, 30, 0.78)',
+              border: '1px solid rgba(111, 182, 255, 0.18)',
+              boxShadow: '0 16px 48px rgba(0, 0, 0, 0.6), 0 0 24px rgba(111, 182, 255, 0.1)',
+              padding: 'clamp(28px, 5vw, 44px)',
+              display: 'grid',
+              gridTemplateColumns: '1.2fr 0.9fr',
+              gap: '36px',
               alignItems: 'center',
+              position: 'relative',
+              overflow: 'hidden',
             }}
           >
+            {/* Corner Bracket */}
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: '16px',
+                right: '20px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11px',
+                color: 'rgba(111, 182, 255, 0.4)',
+                letterSpacing: '0.1em',
+              }}
+            >
+              [ PHILOSOPHY // 01 ]
+            </span>
+
             <div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--accent-teal)', fontWeight: 700, letterSpacing: '0.03em' }}>
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'var(--text-xs)',
+                  color: 'var(--accent-cyan)',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
                 About the Architect
               </span>
               <h2
                 style={{
-                  fontSize: 'clamp(1.5rem, 2.5vw, 2rem)',
+                  fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)',
                   fontFamily: 'var(--font-heading)',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   color: 'var(--text-primary)',
-                  marginTop: '8px',
-                  marginBottom: '14px',
+                  marginTop: '10px',
+                  marginBottom: '16px',
+                  lineHeight: 1.25,
+                  letterSpacing: '0.03em',
                 }}
               >
                 Engineering with Formal Invariants & Clean Separation of Concerns
               </h2>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: 'var(--text-sm)' }}>
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.72, fontSize: 'var(--text-base)', margin: '0 0 24px' }}>
                 I specialize in translating complex commercial requirements into decoupled, highly observable systems.
                 From architecting offline-first mobile synchronization in Flutter to implementing Model Context Protocol (MCP)
                 execution guardrails and blazing fast React storefronts, my work is built to be deterministic, observable, and production-ready.
               </p>
-              <div style={{ marginTop: '20px' }}>
+              <div>
                 <button
                   type="button"
                   onClick={() => onNavigate('/about', 'about')}
@@ -269,16 +312,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Quick Principles Column */}
+            {/* Quick Principles Column (Debossed Sensor Well) */}
             <div
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '12px',
-                background: '#f8f7f4',
-                border: '1px solid var(--border-subtle)',
+                gap: '14px',
+                background: '#070a11',
+                border: '1px solid rgba(111, 182, 255, 0.14)',
                 borderRadius: 'var(--radius-card-sm)',
-                padding: '20px',
+                padding: '24px',
+                boxShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.6)',
               }}
             >
               {[
@@ -286,11 +330,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 { title: 'Deterministic Tool Sandboxing', desc: 'Strict token budgets and policy guardrails for AI agents' },
                 { title: 'Sub-Second Responsiveness', desc: 'No bloated bundles or unnecessary runtime indirection' },
               ].map((item) => (
-                <div key={item.title} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                  <CheckCircle2 size={16} color="#0284c7" style={{ marginTop: '2px', flexShrink: 0 }} />
+                <div key={item.title} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <CheckCircle2 size={16} color="#6fb6ff" style={{ marginTop: '2px', flexShrink: 0 }} />
                   <div>
-                    <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)' }}>{item.title}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{item.desc}</div>
+                    <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)', letterSpacing: '0.02em' }}>{item.title}</div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>{item.desc}</div>
                   </div>
                 </div>
               ))}
@@ -299,7 +343,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* ─── 3. CURATED FEATURED PROJECTS PREVIEW ─── */}
+      {/* ─── 3. CURATED FEATURED PROJECTS PREVIEW (Mission-Log Style) ─── */}
       <section className="section" style={{ padding: '0 0' }} aria-label="Featured Projects Preview">
         <div className="container">
           <motion.div
@@ -307,19 +351,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '20px' }}
+            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '36px', flexWrap: 'wrap', gap: '20px' }}
           >
             <div style={{ maxWidth: '680px' }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--accent-teal)', fontWeight: 700, letterSpacing: '0.03em' }}>
-                Portfolio Spotlight
+              <span className="section-kicker">
+                [ SYS // SPOTLIGHT ]
               </span>
               <h2
                 style={{
-                  fontSize: 'clamp(1.7rem, 3vw, 2.3rem)',
+                  fontSize: 'clamp(1.7rem, 3vw, 2.4rem)',
                   fontFamily: 'var(--font-heading)',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   color: 'var(--text-primary)',
-                  marginTop: '6px',
+                  marginTop: '8px',
+                  letterSpacing: '0.03em',
                 }}
               >
                 Featured Engineering Architectures
@@ -343,7 +388,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="liquid-glass-card liquid-glass-tier-interactive"
                 style={{
                   borderRadius: 'var(--radius-card)',
                   padding: '32px',
@@ -351,9 +395,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   flexDirection: 'column',
                   gap: '20px',
                   position: 'relative',
-                  background: '#ffffff',
-                  border: '1px solid var(--border-subtle)',
-                  boxShadow: 'var(--shadow-sm)',
+                  background: 'rgba(13, 18, 30, 0.78)',
+                  border: '1px solid rgba(111, 182, 255, 0.18)',
+                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(111, 182, 255, 0.08)',
                 }}
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -362,12 +406,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: 'var(--text-xs)',
-                        color: 'var(--accent-teal)',
-                        background: '#e0f2fe',
-                        border: '1px solid #bae6fd',
-                        padding: '4px 10px',
+                        color: 'var(--accent-cyan)',
+                        background: 'rgba(111, 182, 255, 0.1)',
+                        border: '1px solid rgba(111, 182, 255, 0.28)',
+                        padding: '4px 12px',
                         borderRadius: 'var(--radius-pill)',
                         fontWeight: 700,
+                        letterSpacing: '0.04em',
                       }}
                     >
                       {proj.category}
@@ -377,15 +422,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.3 }}>
+                  <h3 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.3, letterSpacing: '0.02em' }}>
                     {proj.title}
                   </h3>
 
-                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
                     {proj.subtitle}
                   </p>
 
-                  {/* Live Link Buttons — Direct functional grouping with project summary */}
+                  {/* Live Link Buttons */}
                   <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', paddingTop: '4px' }}>
                     {proj.liveUrl && (
                       <a
@@ -410,26 +455,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     )}
                   </div>
 
-                  {/* Architecture Highlights */}
+                  {/* Architecture Highlights (Debossed Sensor Well) */}
                   <div
                     style={{
-                      background: '#f8f7f4',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#070a11',
+                      border: '1px solid rgba(111, 182, 255, 0.14)',
                       borderRadius: 'var(--radius-card-sm)',
-                      padding: '16px',
+                      padding: '18px',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '8px',
                       marginTop: '6px',
+                      boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.5)',
                     }}
                   >
-                    <span style={{ fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--accent-teal)', fontWeight: 700 }}>
+                    <span style={{ fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)', fontWeight: 700, letterSpacing: '0.06em' }}>
                       KEY SYSTEM HIGHLIGHTS
                     </span>
                     <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '6px', margin: 0, padding: 0 }}>
                       {proj.keyFeatures.slice(0, 3).map((feat, i) => (
                         <li key={i} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', display: 'flex', gap: '8px' }}>
-                          <span style={{ color: 'var(--accent-teal)' }} aria-hidden="true">•</span> {feat}
+                          <span style={{ color: 'var(--accent-cyan)' }} aria-hidden="true">•</span> {feat}
                         </li>
                       ))}
                     </ul>
@@ -441,8 +487,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       <span
                         key={tech}
                         style={{
-                          background: '#ffffff',
-                          border: '1px solid var(--border-subtle)',
+                          background: 'rgba(111, 182, 255, 0.06)',
+                          border: '1px solid rgba(111, 182, 255, 0.18)',
                           color: 'var(--text-secondary)',
                           fontSize: 'var(--text-xs)',
                           padding: '4px 10px',
@@ -469,48 +515,48 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="liquid-glass-card liquid-glass-tier-interactive"
             style={{
-              borderRadius: 'var(--radius-card)',
-              padding: '36px',
+              borderRadius: 'var(--radius-card-lg)',
+              padding: '38px',
               display: 'flex',
               flexDirection: 'column',
               gap: '24px',
               position: 'relative',
-              background: '#ffffff',
-              border: '1px solid var(--border-subtle)',
-              boxShadow: 'var(--shadow-sm)',
+              background: 'rgba(13, 18, 30, 0.78)',
+              border: '1px solid rgba(111, 182, 255, 0.18)',
+              boxShadow: '0 16px 48px rgba(0, 0, 0, 0.6), 0 0 20px rgba(111, 182, 255, 0.08)',
             }}
           >
             <div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--accent-teal)', fontWeight: 700, letterSpacing: '0.03em' }}>
-                Technical Capabilities
+              <span className="section-kicker">
+                [ SYS // CAPABILITIES ]
               </span>
-              <h2 style={{ fontSize: '1.8rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
+              <h2 style={{ fontSize: '1.85rem', fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--text-primary)', marginTop: '8px', letterSpacing: '0.03em' }}>
                 Production Stacks & Architectural Protocols
               </h2>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '18px' }}>
               {[
                 { title: 'Mobile Client Engineering', stack: ['Flutter', 'Dart', 'BLoC Pattern', 'SQLite Cache', 'Background Geolocator'] },
-                { title: 'Web & Distributed Commerce', stack: ['React', 'TypeScript', 'Vite', 'RESTful Endpoints', 'WebSocket Sync'] },
+                { title: 'Web & Distributed Commerce', stack: ['React 19', 'TypeScript', 'Vite', 'RESTful Endpoints', 'WebSocket Sync'] },
                 { title: 'Agent Runtimes & MCP', stack: ['Model Context Protocol', 'JSON-RPC 2.0', 'Python Sandboxes', 'Token Budgets'] },
-                { title: 'Data & Telemetry', stack: ['Power BI Analytics', 'DAX Pipelines', 'State Machines', 'Logging Traces'] },
+                { title: 'Data & Telemetry', stack: ['Power BI Analytics', 'DAX Pipelines', 'PostgreSQL Multi-Tenant', 'Redis Pub/Sub'] },
               ].map((domain) => (
                 <div
                   key={domain.title}
                   style={{
-                    background: '#f8f7f4',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#070a11',
+                    border: '1px solid rgba(111, 182, 255, 0.14)',
                     borderRadius: 'var(--radius-card-sm)',
                     padding: '24px',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '14px',
+                    boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.5)',
                   }}
                 >
-                  <span style={{ fontSize: 'var(--text-sm)', fontWeight: 750, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>
+                  <span style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)', letterSpacing: '0.02em' }}>
                     {domain.title}
                   </span>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -518,11 +564,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       <span
                         key={t}
                         style={{
-                          background: '#e0f2fe',
-                          border: '1px solid #bae6fd',
-                          color: 'var(--accent-teal)',
+                          background: 'rgba(111, 182, 255, 0.08)',
+                          border: '1px solid rgba(111, 182, 255, 0.24)',
+                          color: 'var(--accent-cyan)',
                           fontSize: 'var(--text-xs)',
-                          padding: '6px 12px',
+                          padding: '5px 12px',
                           borderRadius: 'var(--radius-pill)',
                           fontFamily: 'var(--font-mono)',
                           fontWeight: 600,
@@ -547,24 +593,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '20px' }}
+            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '36px', flexWrap: 'wrap', gap: '20px' }}
           >
             <div style={{ maxWidth: '680px' }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--accent-teal)', fontWeight: 700, letterSpacing: '0.03em' }}>
-                Verified Credentials
+              <span className="section-kicker">
+                [ VERIFIED CREDENTIALS ]
               </span>
               <h2
                 style={{
-                  fontSize: 'clamp(1.7rem, 3vw, 2.3rem)',
+                  fontSize: 'clamp(1.7rem, 3vw, 2.4rem)',
                   fontFamily: 'var(--font-heading)',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   color: 'var(--text-primary)',
-                  marginTop: '6px',
+                  marginTop: '8px',
+                  letterSpacing: '0.03em',
                 }}
               >
                 Specializations & Continuous Competency
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', marginTop: '6px' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', marginTop: '8px' }}>
                 Directly explore verified specializations from Microsoft Learn and Tutedude with authentic credentials and curriculum records.
               </p>
             </div>
@@ -609,47 +656,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div
               style={{
                 borderRadius: 'var(--radius-card-lg)',
-                background: '#ffffff',
-                border: '1px solid var(--border-subtle)',
-                boxShadow: 'var(--shadow-md)',
-                padding: '48px 36px',
+                background: 'rgba(13, 18, 30, 0.85)',
+                border: '1px solid rgba(111, 182, 255, 0.22)',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(111, 182, 255, 0.12)',
+                padding: '52px 36px',
                 textAlign: 'center',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 gap: '18px',
+                position: 'relative',
+                overflow: 'hidden',
               }}
             >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 'var(--text-xs)',
-                  color: 'var(--accent-teal)',
-                  fontWeight: 700,
-                  letterSpacing: '0.04em',
-                  background: '#e0f2fe',
-                  padding: '4px 14px',
-                  borderRadius: 'var(--radius-pill)',
-                  border: '1px solid #bae6fd',
-                }}
-              >
-                Start an Architectural Dialogue
+              <span className="section-kicker">
+                [ TRANSMISSION // INITIATE ]
               </span>
 
               <h2
                 style={{
                   fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)',
                   fontFamily: 'var(--font-heading)',
-                  fontWeight: 900,
+                  fontWeight: 700,
                   color: 'var(--text-primary)',
                   maxWidth: '720px',
-                  lineHeight: 1.2,
+                  lineHeight: 1.25,
+                  letterSpacing: '0.03em',
                 }}
               >
                 Ready to engineer resilient commerce or autonomous agent systems?
               </h2>
 
-              <p style={{ color: 'var(--text-secondary)', maxWidth: '580px', fontSize: 'var(--text-base)', lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-secondary)', maxWidth: '580px', fontSize: 'var(--text-base)', lineHeight: 1.65 }}>
                 Whether you are discussing distributed systems, contract engineering, or high-throughput commercial applications, let's connect.
               </p>
 
@@ -657,7 +695,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 type="button"
                 onClick={() => onNavigate('/contact', 'contact')}
                 className="btn btn-primary btn-lg"
-                style={{ marginTop: '8px' }}
+                style={{ marginTop: '10px' }}
               >
                 Open Direct Contact Channels <ArrowRight size={16} aria-hidden="true" />
               </button>
@@ -668,13 +706,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       <style>{`
         @media (max-width: 900px) {
-          .home-hero-grid,
-          .home-about-card {
+          .home-hero-grid {
             grid-template-columns: 1fr !important;
-          }
-          .home-about-card {
-            padding: clamp(20px, 5vw, 32px) !important;
-            gap: 24px !important;
           }
         }
       `}</style>

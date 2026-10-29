@@ -23,10 +23,10 @@ export const HeroProfileCard: React.FC = () => {
         maxWidth: '480px',
         minHeight: '380px',
         height: 'auto',
-        background: '#ffffff',
-        border: '1px solid var(--border-subtle)',
-        borderRadius: '32px',
-        boxShadow: '0 20px 48px -12px rgba(18, 20, 23, 0.08), 0 4px 16px rgba(18, 20, 23, 0.03)',
+        background: 'rgba(13, 18, 30, 0.85)',
+        border: '1px solid rgba(111, 182, 255, 0.22)',
+        borderRadius: '24px',
+        boxShadow: '0 24px 64px rgba(0, 0, 0, 0.8), 0 0 32px rgba(111, 182, 255, 0.15)',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
@@ -35,20 +35,68 @@ export const HeroProfileCard: React.FC = () => {
       }}
       aria-label={`${personalInfo.name} — Profile Portrait`}
     >
+      {/* SELENE Technical Corner Hairpins */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: '12px',
+          left: '14px',
+          fontFamily: 'var(--font-mono)',
+          fontSize: '10px',
+          color: 'rgba(111, 182, 255, 0.5)',
+          letterSpacing: '0.1em',
+          pointerEvents: 'none',
+        }}
+      >
+        [ + ] REC.SYS
+      </span>
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: '12px',
+          right: '14px',
+          fontFamily: 'var(--font-mono)',
+          fontSize: '10px',
+          color: 'rgba(111, 182, 255, 0.5)',
+          letterSpacing: '0.1em',
+          pointerEvents: 'none',
+        }}
+      >
+        ID // 07
+      </span>
+
       {/* Top Telemetry / Status Badge */}
-      <div className="hero-3d-badge">
+      <div
+        className="hero-3d-badge"
+        style={{
+          marginTop: '28px',
+          background: 'rgba(7, 10, 17, 0.9)',
+          border: '1px solid rgba(111, 182, 255, 0.25)',
+          boxShadow: '0 0 16px rgba(111, 182, 255, 0.15)',
+        }}
+      >
         <span
           aria-hidden="true"
           style={{
             width: '7px',
             height: '7px',
             borderRadius: '50%',
-            backgroundColor: '#059669',
-            boxShadow: '0 0 8px rgba(5, 150, 105, 0.6)',
+            backgroundColor: '#10b981',
+            boxShadow: '0 0 10px rgba(16, 185, 129, 0.8)',
           }}
         />
-        <span className="hero-3d-badge-text">
-          {personalInfo.name} · Systems & Architecture
+        <span
+          className="hero-3d-badge-text"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            color: 'var(--text-primary)',
+            fontSize: '11px',
+            letterSpacing: '0.04em',
+          }}
+        >
+          {personalInfo.name} · Systems Architecture
         </span>
       </div>
 
@@ -59,20 +107,20 @@ export const HeroProfileCard: React.FC = () => {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          padding: 'clamp(36px, 6vw, 48px) 16px',
-          background: 'radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.04) 0%, transparent 70%)',
+          padding: 'clamp(28px, 5vw, 42px) 16px',
+          background: 'radial-gradient(circle at 50% 50%, rgba(111, 182, 255, 0.12) 0%, transparent 70%)',
         }}
       >
         <div
           style={{
             position: 'relative',
-            width: 'clamp(200px, 58vw, 280px)',
-            height: 'clamp(200px, 58vw, 280px)',
-            borderRadius: '28px',
+            width: 'clamp(200px, 56vw, 260px)',
+            height: 'clamp(200px, 56vw, 260px)',
+            borderRadius: '22px',
             overflow: 'hidden',
-            border: '2px solid var(--border-subtle)',
-            boxShadow: '0 12px 32px -6px rgba(18, 20, 23, 0.12), 0 2px 8px rgba(18, 20, 23, 0.04)',
-            background: 'var(--bg-canvas)',
+            border: '2px solid rgba(111, 182, 255, 0.35)',
+            boxShadow: '0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(111, 182, 255, 0.22)',
+            background: 'var(--bg-void)',
           }}
         >
           <img
@@ -97,10 +145,57 @@ export const HeroProfileCard: React.FC = () => {
       </div>
 
       {/* Bottom Capabilities Strip */}
-      <div className="hero-3d-footer" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: '6px' }}>
-        <span className="hero-3d-node-label">● Application Engineer</span>
-        <span className="hero-3d-node-label">● Distributed Commerce</span>
-        <span className="hero-3d-node-label">● MCP Runtime</span>
+      <div
+        className="hero-3d-footer"
+        style={{
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: '8px',
+          paddingBottom: '20px',
+        }}
+      >
+        <span
+          className="hero-3d-node-label"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '11px',
+            color: 'var(--text-secondary)',
+            background: 'rgba(7, 10, 17, 0.75)',
+            border: '1px solid rgba(111, 182, 255, 0.15)',
+            padding: '4px 12px',
+            borderRadius: '9999px',
+          }}
+        >
+          <span style={{ color: '#6fb6ff', marginRight: '5px' }}>●</span> Application Engineer
+        </span>
+        <span
+          className="hero-3d-node-label"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '11px',
+            color: 'var(--text-secondary)',
+            background: 'rgba(7, 10, 17, 0.75)',
+            border: '1px solid rgba(111, 182, 255, 0.15)',
+            padding: '4px 12px',
+            borderRadius: '9999px',
+          }}
+        >
+          <span style={{ color: '#38bdf8', marginRight: '5px' }}>●</span> Distributed Commerce
+        </span>
+        <span
+          className="hero-3d-node-label"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '11px',
+            color: 'var(--text-secondary)',
+            background: 'rgba(7, 10, 17, 0.75)',
+            border: '1px solid rgba(111, 182, 255, 0.15)',
+            padding: '4px 12px',
+            borderRadius: '9999px',
+          }}
+        >
+          <span style={{ color: '#10b981', marginRight: '5px' }}>●</span> MCP Runtime
+        </span>
       </div>
     </motion.div>
   );

@@ -17,7 +17,7 @@ export const Ecosystem: React.FC = () => {
       desc: 'Dynamic GPS stream evaluation matching active courier locations to merchant staging bays, reducing idle latency and transit overhead.',
     },
     {
-      color: '#0B2D61',
+      color: 'var(--accent-cyan, #6fb6ff)',
       title: 'Direct Dispatch Confirmation',
       desc: 'End-to-end receipt handover protocol preventing disputed drop-offs and synchronizing merchant ledgers upon verified parcel delivery.',
     },

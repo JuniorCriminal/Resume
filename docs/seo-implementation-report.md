@@ -155,3 +155,4 @@ python .agents/skills/claude-seo/scripts/runtime.py run content_quality.py dist/
 1. **New Projects or Certifications**: Whenever updating `src/data/projects.ts` or `src/data/credentials.ts`, run `npm run build` to update the prerendered HTML documents and keep `dist/` synchronized.
 2. **AI Model Scraper Evolution**: As new AI agents emerge, update `public/robots.txt` to designate whether they are real-time search discovery engines (permitted) or indiscriminate training web scrapers (restricted).
 3. **Continuous Monitoring**: Utilize Google Search Console and Bing Webmaster Tools to monitor index coverage and click-through rates on target queries mapped in `docs/seo-keyword-map.md`.
+

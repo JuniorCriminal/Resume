@@ -39,9 +39,9 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
   };
 
   const isMicrosoft = cert.provider === 'Microsoft Learn';
-  const providerColor = isMicrosoft ? '#0078d4' : '#7c3aed';
-  const providerBg = isMicrosoft ? 'rgba(0, 120, 212, 0.08)' : 'rgba(124, 58, 237, 0.08)';
-  const providerBorder = isMicrosoft ? 'rgba(0, 120, 212, 0.22)' : 'rgba(124, 58, 237, 0.22)';
+  const providerColor = isMicrosoft ? 'var(--accent-cyan)' : '#c084fc';
+  const providerBg = isMicrosoft ? 'rgba(111, 182, 255, 0.12)' : 'rgba(192, 132, 252, 0.12)';
+  const providerBorder = isMicrosoft ? 'rgba(111, 182, 255, 0.28)' : 'rgba(192, 132, 252, 0.28)';
 
   // Reveal animation variants — vertical-only on mobile screens to prevent horizontal overflow
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
@@ -98,13 +98,14 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                 gap: '6px',
                 padding: '5px 12px',
                 borderRadius: '9999px',
-                background: 'rgba(255, 255, 255, 0.94)',
+                background: 'rgba(11, 15, 24, 0.88)',
                 backdropFilter: 'blur(10px)',
                 border: `1px solid ${providerBorder}`,
-                fontSize: '12px',
+                fontSize: '11px',
+                fontFamily: 'var(--font-mono)',
                 fontWeight: 700,
                 color: providerColor,
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)',
                 zIndex: 2,
               }}
             >
@@ -123,16 +124,18 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                 gap: '5px',
                 padding: '4px 10px',
                 borderRadius: '9999px',
-                background: 'rgba(18, 20, 23, 0.78)',
+                background: 'rgba(5, 7, 12, 0.85)',
                 backdropFilter: 'blur(6px)',
+                border: '1px solid rgba(111, 182, 255, 0.2)',
                 fontSize: '11px',
-                color: '#ffffff',
+                fontFamily: 'var(--font-mono)',
+                color: 'var(--text-secondary)',
                 fontWeight: 600,
-                boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
                 zIndex: 2,
               }}
             >
-              <Eye size={12} /> Click to expand
+              <Eye size={12} color="var(--accent-cyan)" /> Inspect
             </div>
           </a>
         </div>
@@ -199,8 +202,8 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: 'var(--bg-inset)',
-                  border: '1px solid var(--border-subtle)',
+                  background: 'rgba(7, 10, 17, 0.85)',
+                  border: '1px solid rgba(111, 182, 255, 0.16)',
                   borderRadius: '8px',
                   padding: '3px 9px',
                   fontSize: '11px',
@@ -211,7 +214,7 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                 }}
               >
                 <span>ID: {cert.credentialId}</span>
-                <span style={{ color: copied ? '#059669' : 'var(--text-muted)' }}>
+                <span style={{ color: copied ? 'var(--accent-emerald)' : 'var(--text-muted)' }}>
                   {copied ? <Check size={12} /> : <Copy size={12} />}
                 </span>
               </button>
@@ -255,8 +258,8 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                 gap: '10px',
                 padding: '12px 16px',
                 borderRadius: '12px',
-                background: 'var(--bg-inset)',
-                border: '1px solid var(--border-subtle)',
+                background: '#070a11',
+                border: '1px solid rgba(111, 182, 255, 0.14)',
                 fontSize: '0.88rem',
                 color: 'var(--text-primary)',
                 lineHeight: 1.5,
@@ -264,7 +267,7 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
             >
               <Sparkles size={16} color={providerColor} style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
-                <strong style={{ color: 'var(--text-primary)', fontWeight: 650 }}>Applied Competency: </strong>
+                <strong style={{ color: 'var(--text-primary)', fontWeight: 650, fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.04em' }}>[ APPLIED COMPETENCY ] </strong>
                 <span style={{ color: 'var(--text-secondary)' }}>{cert.appliedCompetency}</span>
               </div>
             </div>
@@ -272,18 +275,19 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
 
           {/* Topics & Skills Pills */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', alignItems: 'center' }}>
-            <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Skills:</span>
+            <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>SKILLS:</span>
             {cert.topics.map((topic, i) => (
               <span
                 key={i}
                 style={{
                   fontSize: '11px',
-                  fontWeight: 550,
+                  fontWeight: 500,
+                  fontFamily: 'var(--font-mono)',
                   padding: '3px 10px',
                   borderRadius: '9999px',
-                  background: 'var(--bg-canvas)',
+                  background: 'rgba(11, 15, 24, 0.8)',
                   color: 'var(--text-secondary)',
-                  border: '1px solid var(--border-subtle)',
+                  border: '1px solid rgba(111, 182, 255, 0.14)',
                 }}
               >
                 {topic}
@@ -350,7 +354,7 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
               gap: '12px',
               marginTop: '12px',
               paddingTop: '16px',
-              borderTop: '1px solid var(--border-subtle)',
+              borderTop: '1px solid rgba(111, 182, 255, 0.12)',
               flexWrap: 'wrap',
             }}
           >
@@ -359,7 +363,7 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                 href={cert.certificatePdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary btn-sm"
                 style={{
                   borderRadius: '9999px',
                   padding: '9px 20px',
@@ -379,7 +383,7 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                 href={cert.verificationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary"
+                className="btn btn-secondary btn-sm"
                 title="Click to verify credential authenticity on official portal"
                 style={{
                   borderRadius: '9999px',
@@ -391,7 +395,7 @@ export const CertificateShowcaseItem: React.FC<CertificateShowcaseItemProps> = (
                   gap: '7px',
                 }}
               >
-                <ShieldCheck size={14} color="#059669" /> Click to Verify
+                <ShieldCheck size={14} color="var(--accent-emerald)" /> Click to Verify
               </a>
             )}
           </div>

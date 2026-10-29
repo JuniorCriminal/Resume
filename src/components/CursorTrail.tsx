@@ -934,12 +934,12 @@ export const CursorTrail: React.FC = () => {
     }
 
     function generateColor() {
-      // Balanced sapphire, azure, and cyan palette tailored for Light Theme
+      // SELENE Earthrise Cyan & Deep Cosmic Telemetry palette
       const palette = [
-        { r: 0.04, g: 0.38, b: 0.82 }, // Sapphire Blue
-        { r: 0.02, g: 0.55, b: 0.85 }, // Electric Azure
-        { r: 0.18, g: 0.22, b: 0.72 }, // Royal Indigo
-        { r: 0.02, g: 0.58, b: 0.62 }, // Marine Teal
+        { r: 0.435, g: 0.714, b: 1.0 },   // #6fb6ff Earthrise Cyan
+        { r: 0.22, g: 0.74, b: 0.97 },    // #38bdf8 Luminous Azure
+        { r: 0.0, g: 0.9, b: 1.0 },       // #00e5ff Electric Celestial Cyan
+        { r: 0.6, g: 0.82, b: 1.0 },      // Lunar Silver Cyan
       ];
       return palette[Math.floor(Math.random() * palette.length)];
     }

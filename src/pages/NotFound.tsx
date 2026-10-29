@@ -161,13 +161,17 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
     >
       <div className="container" style={{ maxWidth: '860px', width: '100%', margin: '0 auto', padding: 0 }}>
 
-        {/* Main Skeuomorphic Chassis Container */}
+        {/* Main Chassis Container */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="skeuo-surface skeuo-tier-featured"
           style={{
+            background: 'rgba(13, 18, 30, 0.82)',
+            backdropFilter: 'blur(24px)',
+            border: '1px solid rgba(111, 182, 255, 0.18)',
+            borderRadius: '28px',
+            boxShadow: '0 16px 48px rgba(0, 0, 0, 0.6)',
             padding: 'clamp(24px, 4vw, 44px) clamp(16px, 3.5vw, 36px)',
             display: 'flex',
             flexDirection: 'column',
@@ -192,16 +196,18 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
             }}
           >
             <div
-              className="skeuo-pill"
               style={{
-                padding: '5px 12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '5px 14px',
+                borderRadius: '9999px',
                 fontSize: '11px',
                 fontFamily: 'var(--font-mono)',
                 fontWeight: 700,
-                color: '#dc2626',
-                background: 'rgba(239, 68, 68, 0.06)',
-                border: '1px solid rgba(239, 68, 68, 0.22)',
-                boxShadow: 'inset 0 1px 2px rgba(239, 68, 68, 0.06)'
+                color: '#f87171',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.35)',
               }}
             >
               <span
@@ -209,26 +215,31 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                   width: '7px',
                   height: '7px',
                   borderRadius: '50%',
-                  backgroundColor: '#dc2626',
+                  backgroundColor: '#f87171',
                   display: 'inline-block',
-                  boxShadow: '0 0 8px #dc2626'
+                  boxShadow: '0 0 8px #f87171'
                 }}
               />
-              <span>HTTP 404 // ROUTE NOT RESOLVED</span>
+              <span>HTTP 404 // LOSS OF SIGNAL</span>
             </div>
 
             <div
-              className="skeuo-pill"
               style={{
-                padding: '5px 12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '5px 14px',
+                borderRadius: '9999px',
                 fontSize: '11px',
                 fontFamily: 'var(--font-mono)',
                 fontWeight: 600,
+                background: 'rgba(7, 10, 17, 0.85)',
+                border: '1px solid rgba(111, 182, 255, 0.14)',
                 color: 'var(--text-muted)'
               }}
             >
-              <Radio size={12} color="var(--accent-teal)" />
-              <span>COORDINATE: UNMAPPED</span>
+              <Radio size={12} color="var(--accent-cyan)" />
+              <span>COORDINATE: UNMAPPED SECTOR</span>
             </div>
           </div>
 
@@ -251,10 +262,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                 fontWeight: 900,
                 lineHeight: 0.95,
                 letterSpacing: '-0.05em',
-                background: 'linear-gradient(135deg, #121417 0%, #0369a1 50%, #059669 100%)',
+                background: 'linear-gradient(135deg, #f0f6fc 0%, #6fb6ff 50%, #1e3a8a 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                textShadow: '0 8px 32px rgba(2, 132, 199, 0.16)',
+                textShadow: '0 8px 32px rgba(111, 182, 255, 0.3)',
                 userSelect: 'none',
                 maxWidth: '100%',
                 overflow: 'hidden'
@@ -268,21 +279,21 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '11px',
-                color: 'var(--accent-teal)',
+                color: 'var(--accent-cyan)',
                 fontWeight: 700,
                 letterSpacing: '0.1em',
                 marginTop: '6px',
-                background: 'var(--bg-canvas)',
-                padding: '3px 12px',
+                background: 'rgba(7, 10, 17, 0.85)',
+                padding: '4px 14px',
                 borderRadius: '9999px',
-                border: '1px solid var(--border-subtle)',
+                border: '1px solid rgba(111, 182, 255, 0.18)',
                 maxWidth: '100%',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap'
               }}
             >
-              SECTOR NULL // COORDINATE ZERO
+              SECTOR NULL // TRAJECTORY UNRESOLVED
             </span>
           </div>
 
@@ -317,9 +328,9 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                   fontSize: '0.9em',
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  backgroundColor: 'var(--skeuo-inset-bg)',
-                  border: 'var(--skeuo-inset-border)',
-                  color: 'var(--accent-teal)',
+                  backgroundColor: '#070a11',
+                  border: '1px solid rgba(111, 182, 255, 0.18)',
+                  color: 'var(--accent-cyan)',
                   fontWeight: 700,
                   wordBreak: 'break-all'
                 }}
@@ -337,10 +348,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                 width: '100%',
                 maxWidth: '680px',
                 padding: '14px 16px',
-                borderRadius: 'var(--radius-card-sm)',
-                backgroundColor: 'rgba(2, 132, 199, 0.05)',
-                border: '1px solid rgba(2, 132, 199, 0.28)',
-                boxShadow: '0 4px 16px rgba(2, 132, 199, 0.06)',
+                borderRadius: '16px',
+                backgroundColor: 'rgba(111, 182, 255, 0.08)',
+                border: '1px solid rgba(111, 182, 255, 0.28)',
+                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.4)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -356,11 +367,11 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                     width: '38px',
                     height: '38px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(2, 132, 199, 0.12)',
+                    backgroundColor: 'rgba(111, 182, 255, 0.15)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: 'var(--accent-teal)',
+                    color: 'var(--accent-cyan)',
                     flexShrink: 0
                   }}
                 >
@@ -374,7 +385,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                         fontFamily: 'var(--font-mono)',
                         fontWeight: 700,
                         textTransform: 'uppercase',
-                        color: 'var(--accent-teal)',
+                        color: 'var(--accent-cyan)',
                         letterSpacing: '0.06em'
                       }}
                     >
@@ -383,10 +394,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                     <span
                       style={{
                         fontSize: '10px',
-                        backgroundColor: 'var(--bg-primary)',
+                        backgroundColor: 'rgba(7, 10, 17, 0.8)',
                         padding: '1px 6px',
                         borderRadius: '4px',
-                        border: '1px solid var(--border-subtle)',
+                        border: '1px solid rgba(111, 182, 255, 0.14)',
                         color: 'var(--text-muted)'
                       }}
                     >
@@ -426,10 +437,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
             style={{
               width: '100%',
               maxWidth: '680px',
-              backgroundColor: 'var(--skeuo-inset-bg)',
-              border: 'var(--skeuo-inset-border)',
-              borderRadius: 'var(--radius-card-sm)',
-              boxShadow: 'var(--skeuo-inset-shadow)',
+              backgroundColor: '#070a11',
+              border: '1px solid rgba(111, 182, 255, 0.16)',
+              borderRadius: '16px',
+              boxShadow: 'inset 0 1px 4px rgba(0, 0, 0, 0.6)',
               padding: '14px 16px',
               textAlign: 'left',
               fontFamily: 'var(--font-mono)',
@@ -448,15 +459,15 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 paddingBottom: '6px',
-                borderBottom: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid rgba(111, 182, 255, 0.12)',
                 color: 'var(--text-primary)',
                 flexWrap: 'wrap',
                 gap: '8px'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Terminal size={13} color="var(--accent-teal)" />
-                <span style={{ fontWeight: 700 }}>SYSTEM_DIAGNOSTIC // ROUTER</span>
+                <Terminal size={13} color="var(--accent-cyan)" />
+                <span style={{ fontWeight: 700 }}>[ SYSTEM_DIAGNOSTIC // ROUTER ]</span>
               </div>
 
               <button
@@ -472,11 +483,11 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                   gap: '4px',
                   fontSize: '11px',
                   fontFamily: 'var(--font-mono)',
-                  color: copied ? 'var(--accent-emerald)' : 'var(--accent-teal)',
+                  color: copied ? 'var(--accent-emerald)' : 'var(--accent-cyan)',
                   fontWeight: 600,
                   padding: '2px 8px',
                   borderRadius: '4px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.6)'
+                  backgroundColor: 'rgba(111, 182, 255, 0.1)'
                 }}
               >
                 {copied ? <Check size={11} /> : <Copy size={11} />}
@@ -495,7 +506,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
             >
               <div>
                 <span style={{ color: 'var(--text-muted)' }}>Status: </span>
-                <span style={{ color: '#dc2626', fontWeight: 700 }}>404 (Not Found)</span>
+                <span style={{ color: '#f87171', fontWeight: 700 }}>404 (Unmapped)</span>
               </div>
               <div>
                 <span style={{ color: 'var(--text-muted)' }}>Client Time: </span>
@@ -503,7 +514,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
               </div>
               <div style={{ gridColumn: '1 / -1', wordBreak: 'break-all', overflowWrap: 'anywhere' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Path: </span>
-                <span style={{ color: 'var(--accent-teal)', fontWeight: 600 }}>{currentPath || '/'}</span>
+                <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>{currentPath || '/'}</span>
               </div>
             </div>
           </div>
@@ -538,10 +549,11 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                     whileHover={{ y: -2, transition: { duration: 0.15 } }}
                     whileTap={{ scale: 0.98 }}
                     style={{
-                      background: 'var(--bg-primary)',
-                      border: 'var(--skeuo-plate-border)',
-                      borderRadius: 'var(--radius-card-sm)',
-                      boxShadow: 'var(--skeuo-plate-shadow)',
+                      background: 'rgba(13, 18, 30, 0.78)',
+                      backdropFilter: 'blur(16px)',
+                      border: '1px solid rgba(111, 182, 255, 0.14)',
+                      borderRadius: '16px',
+                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.4)',
                       padding: '14px 16px',
                       display: 'flex',
                       flexDirection: 'column',
@@ -558,11 +570,11 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                           width: '30px',
                           height: '30px',
                           borderRadius: '6px',
-                          backgroundColor: 'rgba(2, 132, 199, 0.08)',
+                          backgroundColor: 'rgba(111, 182, 255, 0.12)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: 'var(--accent-teal)',
+                          color: 'var(--accent-cyan)',
                           flexShrink: 0
                         }}
                       >
@@ -575,8 +587,8 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                           fontFamily: 'var(--font-mono)',
                           padding: '2px 7px',
                           borderRadius: '9999px',
-                          backgroundColor: 'var(--bg-canvas)',
-                          border: '1px solid var(--border-subtle)',
+                          backgroundColor: 'rgba(7, 10, 17, 0.8)',
+                          border: '1px solid rgba(111, 182, 255, 0.12)',
                           color: 'var(--text-muted)',
                           fontWeight: 600
                         }}
@@ -588,7 +600,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                     <div>
                       <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                         <span>{sector.title}</span>
-                        <ArrowRight size={12} color="var(--accent-teal)" style={{ opacity: 0.8 }} />
+                        <ArrowRight size={12} color="var(--accent-cyan)" style={{ opacity: 0.8 }} />
                       </div>
                       <p style={{ fontSize: '11.5px', color: 'var(--text-secondary)', margin: '3px 0 0 0', lineHeight: 1.45 }}>
                         {sector.description}
@@ -676,10 +688,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                 fontSize: '11.5px',
                 color: 'var(--text-muted)',
                 fontFamily: 'var(--font-mono)',
-                backgroundColor: 'var(--bg-canvas)',
-                padding: '5px 12px',
+                backgroundColor: 'rgba(7, 10, 17, 0.85)',
+                padding: '6px 14px',
                 borderRadius: '9999px',
-                border: '1px solid var(--border-subtle)',
+                border: '1px solid rgba(111, 182, 255, 0.14)',
                 marginTop: '2px',
                 flexWrap: 'wrap',
                 justifyContent: 'center'
@@ -693,7 +705,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, currentPath }) =
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: 'var(--accent-teal)',
+                  color: 'var(--accent-cyan)',
                   fontWeight: 600,
                   display: 'inline-flex',
                   alignItems: 'center',

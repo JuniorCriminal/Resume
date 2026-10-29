@@ -149,3 +149,4 @@ A static security sweep across all emitted assets in `dist/` verified:
 - Zero API secrets, private keys, or credentials committed.
 - Disabled production sourcemaps (`sourcemap: false`) preventing proprietary source exposure.
 - PGP public key on `/contact` is properly formatted and safe for public cryptographic verification.
+

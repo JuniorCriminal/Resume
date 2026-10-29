@@ -16,17 +16,18 @@ export const ArchitectureDiagram: React.FC = () => {
       {/* Ecosystem Visual Topology Banner */}
       <div style={{
         padding: 'var(--space-5)',
-        backgroundColor: 'var(--bg-card)',
-        border: 'var(--nm-border)',
+        backgroundColor: 'rgba(13, 18, 30, 0.78)',
+        backdropFilter: 'blur(20px)',
+        border: '1px solid rgba(111, 182, 255, 0.16)',
         borderRadius: 'var(--radius-md)',
-        boxShadow: 'var(--nm-shadow-sm)',
+        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
         display: 'flex',
         flexDirection: 'column',
         gap: 'var(--space-3)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-            <Network size={18} color="var(--accent-teal)" aria-hidden="true" />
+            <Network size={18} color="var(--accent-cyan)" aria-hidden="true" />
             <span className="text-mono" style={{ fontSize: '0.875rem', color: 'var(--text-primary)', fontWeight: 750 }}>
               CloudPower Unified Multi-App Orchestration Topography
             </span>
@@ -46,17 +47,17 @@ export const ArchitectureDiagram: React.FC = () => {
           WebkitOverflowScrolling: 'touch',
           scrollbarWidth: 'none'
         }}>
-          <span style={{ padding: '5px 12px', background: 'var(--bg-card)', color: 'var(--text-primary)', border: 'var(--nm-border)', borderRadius: 'var(--radius-pill)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', whiteSpace: 'nowrap', flexShrink: 0 }}>Consumer</span>
-          <ArrowRight size={14} color="var(--accent-teal)" style={{ flexShrink: 0 }} aria-hidden="true" />
-          <span style={{ padding: '5px 12px', background: 'var(--bg-card)', color: 'var(--text-primary)', border: 'var(--nm-border)', borderRadius: 'var(--radius-pill)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', whiteSpace: 'nowrap', flexShrink: 0 }}>Order Gateway</span>
-          <ArrowRight size={14} color="var(--accent-teal)" style={{ flexShrink: 0 }} aria-hidden="true" />
-          <span style={{ padding: '5px 12px', background: 'var(--bg-card)', color: 'var(--text-primary)', border: 'var(--nm-border)', borderRadius: 'var(--radius-pill)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', whiteSpace: 'nowrap', flexShrink: 0 }}>Admin & Support</span>
-          <ArrowRight size={14} color="var(--accent-teal)" style={{ flexShrink: 0 }} aria-hidden="true" />
-          <span style={{ padding: '5px 12px', background: 'var(--bg-card)', color: 'var(--text-primary)', border: 'var(--nm-border)', borderRadius: 'var(--radius-pill)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', whiteSpace: 'nowrap', flexShrink: 0 }}>Merchant</span>
-          <ArrowRight size={14} color="var(--accent-teal)" style={{ flexShrink: 0 }} aria-hidden="true" />
-          <span style={{ padding: '5px 12px', background: 'var(--bg-card)', color: 'var(--text-primary)', border: 'var(--nm-border)', borderRadius: 'var(--radius-pill)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', whiteSpace: 'nowrap', flexShrink: 0 }}>Rider / Salesman</span>
-          <ArrowRight size={14} color="var(--accent-teal)" style={{ flexShrink: 0 }} aria-hidden="true" />
-          <span style={{ padding: '5px 12px', background: 'var(--bg-card)', color: 'var(--text-primary)', border: 'var(--nm-border)', borderRadius: 'var(--radius-pill)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', whiteSpace: 'nowrap', flexShrink: 0 }}>Fulfillment</span>
+          <span style={{ padding: '5px 12px', background: 'rgba(7, 10, 17, 0.85)', color: 'var(--text-primary)', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-pill)', fontWeight: 650, whiteSpace: 'nowrap', flexShrink: 0 }}>Consumer</span>
+          <ArrowRight size={14} color="var(--accent-cyan)" style={{ flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ padding: '5px 12px', background: 'rgba(7, 10, 17, 0.85)', color: 'var(--text-primary)', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-pill)', fontWeight: 650, whiteSpace: 'nowrap', flexShrink: 0 }}>Order Gateway</span>
+          <ArrowRight size={14} color="var(--accent-cyan)" style={{ flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ padding: '5px 12px', background: 'rgba(7, 10, 17, 0.85)', color: 'var(--text-primary)', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-pill)', fontWeight: 650, whiteSpace: 'nowrap', flexShrink: 0 }}>Admin & Support</span>
+          <ArrowRight size={14} color="var(--accent-cyan)" style={{ flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ padding: '5px 12px', background: 'rgba(7, 10, 17, 0.85)', color: 'var(--text-primary)', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-pill)', fontWeight: 650, whiteSpace: 'nowrap', flexShrink: 0 }}>Merchant</span>
+          <ArrowRight size={14} color="var(--accent-cyan)" style={{ flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ padding: '5px 12px', background: 'rgba(7, 10, 17, 0.85)', color: 'var(--text-primary)', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-pill)', fontWeight: 650, whiteSpace: 'nowrap', flexShrink: 0 }}>Rider / Salesman</span>
+          <ArrowRight size={14} color="var(--accent-cyan)" style={{ flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ padding: '5px 12px', background: 'rgba(7, 10, 17, 0.85)', color: 'var(--text-primary)', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-pill)', fontWeight: 650, whiteSpace: 'nowrap', flexShrink: 0 }}>Fulfillment</span>
         </div>
       </div>
 
@@ -110,9 +111,9 @@ export const ArchitectureDiagram: React.FC = () => {
               ) : (
                 <Monitor size={18} color={selectedApp.color} aria-hidden="true" />
               )}
-              <h3 style={{ fontSize: '1.35rem', color: '#000000', fontWeight: 900 }}>{selectedApp.name}</h3>
+              <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', fontFamily: 'var(--font-heading)', fontWeight: 800 }}>{selectedApp.name}</h3>
             </div>
-            <p style={{ color: '#374151', fontSize: '0.875rem', fontWeight: 500, lineHeight: 1.5 }}>{selectedApp.role}</p>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', fontWeight: 500, lineHeight: 1.5 }}>{selectedApp.role}</p>
             <div style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-3)' }}>
               <span className="badge badge-yellow">Target: {selectedApp.targetUser}</span>
             </div>
@@ -134,7 +135,7 @@ export const ArchitectureDiagram: React.FC = () => {
           </div>
 
           <div>
-            <span className="box-title" style={{ color: '#000000', marginBottom: 'var(--space-2)' }}>
+            <span className="box-title" style={{ color: 'var(--text-primary)', marginBottom: 'var(--space-2)' }}>
               Integrated Tech Stack
             </span>
             <div className="project-tech-pills">
@@ -150,7 +151,7 @@ export const ArchitectureDiagram: React.FC = () => {
             </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
               {selectedApp.keyEndpoints.map((ep) => (
-                <span key={ep} className="text-mono" style={{ fontSize: '0.75rem', background: 'var(--bg-card)', padding: '5px 12px', border: 'var(--nm-border)', borderRadius: 'var(--radius-xs)', color: 'var(--text-primary)', fontWeight: 650, boxShadow: 'var(--nm-shadow-xs)', wordBreak: 'break-all', maxWidth: '100%' }}>
+                <span key={ep} className="text-mono" style={{ fontSize: '0.75rem', background: 'rgba(7, 10, 17, 0.8)', padding: '5px 12px', border: '1px solid rgba(111, 182, 255, 0.16)', borderRadius: 'var(--radius-xs)', color: 'var(--text-primary)', fontWeight: 650, wordBreak: 'break-all', maxWidth: '100%' }}>
                   {ep}
                 </span>
               ))}
@@ -160,9 +161,9 @@ export const ArchitectureDiagram: React.FC = () => {
 
         {/* Right Column: Live Event Flow Simulator */}
         <div className="ecosystem-flow-pane">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(195, 206, 222, 0.45)', paddingBottom: 'var(--space-3)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(111, 182, 255, 0.12)', paddingBottom: 'var(--space-3)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-              <Activity size={16} color="var(--accent-teal)" aria-hidden="true" />
+              <Activity size={16} color="var(--accent-cyan)" aria-hidden="true" />
               <span className="text-mono" style={{ fontSize: '0.8125rem', color: 'var(--text-primary)', fontWeight: 700 }}>
                 State Machine Event Flow
               </span>
@@ -192,20 +193,20 @@ export const ArchitectureDiagram: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
               <span className="badge badge-teal">{currentStep.event}</span>
             </div>
-            <p style={{ fontSize: '0.875rem', color: '#1F2937', lineHeight: 1.55, fontWeight: 500 }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.55, fontWeight: 500 }}>
               {currentStep.description}
             </p>
-            <div style={{ display: 'flex', gap: 'var(--space-4)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#4B5563', fontWeight: 600 }}>
-              <span>Origin: <strong style={{ color: '#000000' }}>{currentStep.sourceApp}</strong></span>
-              <span>Target: <strong style={{ color: '#000000' }}>{currentStep.targetApp}</strong></span>
+            <div style={{ display: 'flex', gap: 'var(--space-4)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', fontWeight: 600 }}>
+              <span>Origin: <strong style={{ color: 'var(--text-primary)' }}>{currentStep.sourceApp}</strong></span>
+              <span>Target: <strong style={{ color: 'var(--text-primary)' }}>{currentStep.targetApp}</strong></span>
             </div>
           </div>
 
           {/* Dynamic Payload Inspector */}
           <div style={{ marginTop: 'var(--space-3)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
-              <Terminal size={14} color="#000000" aria-hidden="true" />
-              <span className="text-mono" style={{ fontSize: '0.75rem', color: '#000000', fontWeight: 800 }}>
+              <Terminal size={14} color="var(--accent-cyan)" aria-hidden="true" />
+              <span className="text-mono" style={{ fontSize: '0.75rem', color: 'var(--text-primary)', fontWeight: 800 }}>
                 Contract Payload Inspector (JSON):
               </span>
             </div>

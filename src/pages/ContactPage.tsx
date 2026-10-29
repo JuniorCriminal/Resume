@@ -63,7 +63,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       value: 'github.com/JRalex07',
       href: personalInfo.contact.github,
       icon: <GithubIcon size={18} />,
-      color: '#f8fafc',
+      color: '#000408ff',
     },
     {
       label: 'LinkedIn Network',
@@ -100,22 +100,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ maxWidth: '840px', display: 'flex', flexDirection: 'column', gap: '16px' }}
           >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '11px',
-                color: 'var(--accent-teal)',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                background: '#e0f2fe',
-                border: '1px solid #bae6fd',
-                padding: '4px 14px',
-                borderRadius: '9999px',
-                width: 'fit-content',
-              }}
-            >
-              COMMUNICATION DISPATCH
-            </span>
+            <div className="section-kicker" style={{ width: 'fit-content' }}>
+              <span>[ + ] TELEMETRY COMMS // DIRECT TRANSMISSION CONSOLE</span>
+            </div>
 
             <h1
               style={{
@@ -141,7 +128,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       {/* ─── CONTACT GRID: CHANNELS & FORM ─── */}
       <section className="section" style={{ padding: '0 0' }}>
         <div className="container">
-          <div className="contact-layout-grid">
+          <div className="contact-layout-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '32px' }}>
             {/* Left Column: Direct Verified Channels */}
             <motion.div
               initial={{ opacity: 0, y: 22 }}
@@ -152,10 +139,11 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             >
               <div
                 style={{
-                  background: '#ffffff',
-                  border: '1px solid var(--border-subtle)',
+                  background: 'rgba(13, 18, 30, 0.78)',
+                  backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(111, 182, 255, 0.16)',
                   borderRadius: '28px',
-                  boxShadow: 'var(--shadow-sm)',
+                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.5)',
                   padding: 'clamp(20px, 4.5vw, 36px)',
                   display: 'flex',
                   flexDirection: 'column',
@@ -163,11 +151,11 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 }}
               >
                 <div>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700 }}>
-                    DIRECT ACCESS
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-cyan)', fontWeight: 700, letterSpacing: '0.06em' }}>
+                    [ DIRECT ACCESS ENDPOINTS ]
                   </span>
                   <h2 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
-                    Verified Endpoints
+                    Verified Channels
                   </h2>
                 </div>
 
@@ -182,8 +170,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '14px',
-                        background: '#f8f7f4',
-                        border: '1px solid var(--border-subtle)',
+                        background: '#070a11',
+                        border: '1px solid rgba(111, 182, 255, 0.14)',
                         borderRadius: 'var(--radius-pill)',
                         padding: '12px 22px',
                         textDecoration: 'none',
@@ -196,20 +184,20 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                           width: '38px',
                           height: '38px',
                           borderRadius: '50%',
-                          background: '#ffffff',
-                          border: '1px solid var(--border-subtle)',
+                          background: 'rgba(11, 15, 24, 0.9)',
+                          border: '1px solid rgba(111, 182, 255, 0.22)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: ch.color,
+                          color: 'var(--accent-cyan)',
                           flexShrink: 0,
-                          boxShadow: 'var(--shadow-xs)',
+                          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.4)',
                         }}
                       >
                         {ch.icon}
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
-                        <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
+                        <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
                           {ch.label}
                         </span>
                         <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', wordBreak: 'break-all' }}>
@@ -223,8 +211,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 {/* Status SLA Box */}
                 <div
                   style={{
-                    background: '#f8f7f4',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#070a11',
+                    border: '1px solid rgba(111, 182, 255, 0.14)',
                     borderRadius: 'var(--radius-card-sm)',
                     padding: '18px 20px',
                     display: 'flex',
@@ -232,12 +220,12 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     gap: '14px',
                   }}
                 >
-                  <Clock size={20} color="#0284c7" style={{ flexShrink: 0 }} />
+                  <Clock size={20} color="var(--accent-cyan)" style={{ flexShrink: 0 }} />
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 750, color: 'var(--text-primary)' }}>
                       Typical Response Window
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                       Inquiries receive technical review within 24 operational hours.
                     </div>
                   </div>
@@ -254,10 +242,11 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             >
               <div
                 style={{
-                  background: '#ffffff',
-                  border: '1px solid var(--border-subtle)',
+                  background: 'rgba(13, 18, 30, 0.78)',
+                  backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(111, 182, 255, 0.16)',
                   borderRadius: '28px',
-                  boxShadow: 'var(--shadow-md)',
+                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.5)',
                   padding: 'clamp(20px, 4.5vw, 36px)',
                   position: 'relative',
                 }}
@@ -283,12 +272,12 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                           width: '56px',
                           height: '56px',
                           borderRadius: '50%',
-                          background: '#ecfdf5',
-                          border: '1px solid #a7f3d0',
+                          background: 'rgba(16, 185, 129, 0.15)',
+                          border: '1px solid rgba(16, 185, 129, 0.35)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: '#059669',
+                          color: 'var(--accent-emerald)',
                         }}
                       >
                         <CheckCircle2 size={32} />
@@ -299,7 +288,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                       </h3>
 
                       <p style={{ color: 'var(--text-secondary)', maxWidth: '420px', fontSize: '0.94rem', lineHeight: 1.6 }}>
-                        Thank you, {formData.name}. Your inquiry has been logged. I will review the architecture context and follow up directly via {formData.email}.
+                        Thank you, {formData.name}. Your inquiry has been logged into the transmission buffer. I will review the architecture context and follow up directly via {formData.email}.
                       </p>
 
                       <button
@@ -323,8 +312,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                       style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
                     >
                       <div>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700 }}>
-                          TRANSMISSION PAYLOAD
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-cyan)', fontWeight: 700, letterSpacing: '0.06em' }}>
+                          [ TRANSMISSION PAYLOAD ]
                         </span>
                         <h2 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
                           Send Engineering Dispatch
@@ -334,12 +323,13 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                       {error && (
                         <div
                           style={{
-                            background: '#fff1f2',
-                            border: '1px solid #fecdd3',
+                            background: 'rgba(239, 68, 68, 0.15)',
+                            border: '1px solid rgba(239, 68, 68, 0.35)',
                             borderRadius: '12px',
                             padding: '10px 14px',
-                            color: '#e11d48',
+                            color: '#f87171',
                             fontSize: '13px',
+                            fontFamily: 'var(--font-mono)',
                           }}
                         >
                           {error}
@@ -348,8 +338,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
                       <div className="contact-inputs-row">
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                          <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                            YOUR NAME *
+                          <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+                            CALLSIGN / NAME *
                           </label>
                           <input
                             type="text"
@@ -359,8 +349,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                             placeholder="Dr. Alex Rivera"
                             className="form-input"
                             style={{
-                              background: '#f8f7f4',
-                              border: '1px solid var(--border-subtle)',
+                              background: '#070a11',
+                              border: '1px solid rgba(111, 182, 255, 0.18)',
                               borderRadius: 'var(--radius-pill)',
                               padding: '13px 22px',
                               color: 'var(--text-primary)',
@@ -371,8 +361,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                          <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                            YOUR EMAIL *
+                          <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
+                            RECEIVER / EMAIL *
                           </label>
                           <input
                             type="email"
@@ -382,8 +372,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                             placeholder="alex@enterprise.io"
                             className="form-input"
                             style={{
-                              background: '#f8f7f4',
-                              border: '1px solid var(--border-subtle)',
+                              background: '#070a11',
+                              border: '1px solid rgba(111, 182, 255, 0.18)',
                               borderRadius: 'var(--radius-pill)',
                               padding: '13px 22px',
                               color: 'var(--text-primary)',
@@ -395,7 +385,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                       </div>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
+                        <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                           SUBJECT OR SYSTEM DOMAIN
                         </label>
                         <input
@@ -405,8 +395,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                           placeholder="Distributed Ecosystem Integration / MCP Agent Harness"
                           className="form-input"
                           style={{
-                            background: '#f8f7f4',
-                            border: '1px solid var(--border-subtle)',
+                            background: '#070a11',
+                            border: '1px solid rgba(111, 182, 255, 0.18)',
                             borderRadius: 'var(--radius-pill)',
                             padding: '13px 22px',
                             color: 'var(--text-primary)',
@@ -417,7 +407,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                       </div>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
+                        <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                           PROJECT SPECIFICATION & MESSAGE *
                         </label>
                         <textarea
@@ -428,8 +418,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                           placeholder="Detail the technical requirements, architecture constraints, or project context..."
                           className="form-textarea"
                           style={{
-                            background: '#f8f7f4',
-                            border: '1px solid var(--border-subtle)',
+                            background: '#070a11',
+                            border: '1px solid rgba(111, 182, 255, 0.18)',
                             borderRadius: '24px',
                             padding: '16px 22px',
                             color: 'var(--text-primary)',
@@ -469,9 +459,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
       <style>{`
         .contact-ch-card:hover {
-          border-color: var(--accent-teal) !important;
-          background: #ffffff !important;
-          box-shadow: var(--shadow-sm);
+          border-color: var(--accent-cyan) !important;
+          background: rgba(13, 18, 30, 0.95) !important;
+          box-shadow: 0 0 20px rgba(111, 182, 255, 0.2);
           transform: translateY(-2px);
         }
         @media (max-width: 860px) {

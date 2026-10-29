@@ -568,15 +568,15 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
         }
 
         .cert-spec-dropdown {
-          background: var(--skeuo-btn-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.85);
+          border: 1px solid rgba(111, 182, 255, 0.22);
           border-radius: var(--radius-pill);
           padding: 8px 18px;
           font-family: var(--font-heading);
           font-size: 12px;
           font-weight: 650;
           color: var(--text-primary);
-          box-shadow: var(--skeuo-btn-shadow);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
           max-width: 320px;
           cursor: pointer;
         }
@@ -588,10 +588,11 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           flex-direction: column;
           gap: 12px;
           margin-bottom: 20px;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.78);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(111, 182, 255, 0.16);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         .cert-hero-badges {
@@ -606,9 +607,10 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           align-items: center;
           gap: 5px;
           font-size: 11.5px;
-          font-weight: 750;
-          color: #10b981;
-          background: rgba(16, 185, 129, 0.08);
+          font-family: var(--font-mono);
+          font-weight: 700;
+          color: var(--accent-emerald);
+          background: rgba(16, 185, 129, 0.1);
           border: 1px solid rgba(16, 185, 129, 0.25);
           padding: 4px 14px;
           border-radius: var(--radius-pill);
@@ -616,6 +618,7 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
 
         .cert-hero-title {
           font-size: clamp(1.4rem, 3.2vw, 2rem);
+          font-family: var(--font-heading);
           font-weight: 850;
           color: var(--text-primary);
           line-height: 1.25;
@@ -636,7 +639,7 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
           gap: 12px;
           padding-top: 14px;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          border-top: 1px solid rgba(111, 182, 255, 0.12);
           margin-top: 4px;
         }
 
@@ -662,7 +665,7 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
         }
 
         .cert-status-active {
-          color: #10b981;
+          color: var(--accent-emerald);
         }
 
         /* View Mode Tabs */
@@ -680,9 +683,9 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           gap: 5px;
           padding: 8px 16px;
           border-radius: var(--radius-pill);
-          background: var(--skeuo-btn-bg);
-          border: 1px solid var(--skeuo-plate-border);
-          box-shadow: var(--skeuo-btn-shadow);
+          background: rgba(13, 18, 30, 0.75);
+          border: 1px solid rgba(111, 182, 255, 0.16);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
           font-size: 11.5px;
           font-weight: 650;
           color: var(--text-secondary);
@@ -692,11 +695,11 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
         }
 
         .cert-mode-btn.active {
-          background: rgba(56, 189, 248, 0.18);
-          color: #38bdf8;
-          border-color: rgba(56, 189, 248, 0.45);
-          box-shadow: 0 0 20px -3px rgba(56, 189, 248, 0.3);
-          font-weight: 750;
+          background: linear-gradient(135deg, #6fb6ff, #3b82f6);
+          color: #05070c;
+          border-color: #6fb6ff;
+          box-shadow: 0 0 16px rgba(111, 182, 255, 0.4);
+          font-weight: 800;
         }
 
         /* Two-Column Grid */
@@ -722,10 +725,11 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           flex-direction: column;
           gap: 14px;
           cursor: pointer;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.78);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(111, 182, 255, 0.16);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         .cert-canvas-header {
@@ -736,15 +740,15 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
 
         .cert-image-wrapper {
           position: relative;
-          background: #04060a;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: #070a11;
+          border: 1px solid rgba(111, 182, 255, 0.14);
           border-radius: var(--radius-card-sm);
           overflow: hidden;
           display: flex;
           align-items: center;
           justify-content: center;
           padding: 12px;
-          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
         }
 
         .cert-main-img {
@@ -754,7 +758,7 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           object-fit: contain;
           border-radius: var(--radius-card-sm);
           display: block;
-          background: #04060a;
+          background: #070a11;
           box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
           transition: transform 0.25s ease;
         }
@@ -767,13 +771,14 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           position: absolute;
           bottom: 18px;
           right: 18px;
-          background: #121a2c;
-          border: 1px solid rgba(56, 189, 248, 0.45);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
-          color: #38bdf8;
+          background: rgba(11, 15, 24, 0.9);
+          border: 1px solid rgba(111, 182, 255, 0.35);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+          color: var(--accent-cyan);
           padding: 6px 14px;
           border-radius: var(--radius-pill);
           font-size: 11px;
+          font-family: var(--font-mono);
           font-weight: 700;
           display: flex;
           align-items: center;
@@ -787,17 +792,18 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           display: flex;
           flex-direction: column;
           gap: 16px;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.78);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(111, 182, 255, 0.16);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         .cert-auth-header {
           display: flex;
           align-items: center;
           gap: 10px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          border-bottom: 1px solid rgba(111, 182, 255, 0.12);
           padding-bottom: 12px;
         }
 
@@ -813,7 +819,7 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           align-items: center;
           font-size: 12.5px;
           padding: 6px 0;
-          border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+          border-bottom: 1px dashed rgba(111, 182, 255, 0.12);
         }
 
         .cert-auth-key {
@@ -849,19 +855,19 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           display: flex;
           align-items: flex-start;
           gap: 14px;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: #070a11;
+          border: 1px solid rgba(111, 182, 255, 0.14);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
 
         .cert-competency-icon-box {
           width: 38px;
           height: 38px;
           border-radius: 50%;
-          background: rgba(56, 189, 248, 0.15);
-          border: 1px solid rgba(56, 189, 248, 0.3);
-          color: #38bdf8;
+          background: rgba(111, 182, 255, 0.15);
+          border: 1px solid rgba(111, 182, 255, 0.3);
+          color: var(--accent-cyan);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -874,17 +880,18 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           display: flex;
           flex-direction: column;
           gap: 14px;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.78);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(111, 182, 255, 0.16);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         .cert-modules-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          border-bottom: 1px solid rgba(111, 182, 255, 0.12);
           padding-bottom: 10px;
         }
 
@@ -899,17 +906,17 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           align-items: center;
           gap: 12px;
           padding: 12px 18px;
-          background: rgba(10, 15, 29, 0.65);
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(7, 10, 17, 0.8);
+          border: 1px solid rgba(111, 182, 255, 0.12);
           border-radius: var(--radius-pill);
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
           transition: all var(--transition-fast);
         }
 
         .cert-module-row:hover {
           transform: translateX(3px);
-          border-color: rgba(56, 189, 248, 0.35);
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+          border-color: rgba(111, 182, 255, 0.35);
+          box-shadow: 0 0 20px rgba(111, 182, 255, 0.12);
         }
 
         .cert-module-badge {
@@ -919,9 +926,10 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           width: 26px;
           height: 26px;
           border-radius: 50%;
-          background: rgba(56, 189, 248, 0.2);
-          border: 1px solid rgba(56, 189, 248, 0.35);
-          color: #38bdf8;
+          background: rgba(111, 182, 255, 0.2);
+          border: 1px solid rgba(111, 182, 255, 0.35);
+          color: var(--accent-cyan);
+          font-family: var(--font-mono);
           font-size: 11px;
           font-weight: 800;
           flex-shrink: 0;
@@ -940,10 +948,11 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
 
         .cert-topics-card {
           padding: 20px 22px;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.78);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(111, 182, 255, 0.16);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         /* Pager Card */
@@ -953,18 +962,19 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
           justify-content: space-between;
           align-items: center;
           gap: 12px;
-          background: var(--skeuo-plate-bg);
-          border: 1px solid var(--skeuo-plate-border);
+          background: rgba(13, 18, 30, 0.78);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(111, 182, 255, 0.16);
           border-radius: var(--radius-card);
-          box-shadow: var(--skeuo-plate-shadow);
+          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         .cert-pager-btn {
           display: flex;
           align-items: center;
           gap: 8px;
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(11, 15, 24, 0.8);
+          border: 1px solid rgba(111, 182, 255, 0.14);
           cursor: pointer;
           color: var(--text-primary);
           transition: all 0.15s ease;
@@ -973,9 +983,9 @@ export const CertificatePage: React.FC<CertificatePageProps> = ({ currentPath, o
         }
 
         .cert-pager-btn:hover {
-          background: rgba(56, 189, 248, 0.12);
-          border-color: rgba(56, 189, 248, 0.35);
-          color: #38bdf8;
+          background: rgba(111, 182, 255, 0.15);
+          border-color: rgba(111, 182, 255, 0.4);
+          color: var(--accent-cyan);
         }
 
         .cert-pager-text {

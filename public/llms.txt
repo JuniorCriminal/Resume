@@ -44,3 +44,4 @@ LinkedIn: https://www.linkedin.com/in/jralex07/
 - [Machine Learning Workflows](https://alex.runs-on.dev/certificate/spec-ml-concepts): Supervised and unsupervised modeling, feature engineering, and cross-validation.
 - [C# Exception Handling & Resilience](https://alex.runs-on.dev/certificate/spec-csharp-exceptions): Enterprise resilience patterns, structured error handling, and memory diagnostics.
 - [Applied Python Systems](https://alex.runs-on.dev/certificate/spec-python): Async IO, FastAPI microservices, and distributed systems tooling.
+
