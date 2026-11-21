@@ -2,13 +2,15 @@
 // Copyright (c) 2026 Raman Kumar Sharma
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Mail,
-  Send,
-  CheckCircle2,
   MapPin,
-  Clock
+  Clock,
+  Copy,
+  Check,
+  ShieldCheck,
+  ExternalLink
 } from 'lucide-react';
 import { personalInfo } from '../data/personal';
 
@@ -32,25 +34,19 @@ interface ContactPageProps {
 }
 
 export const ContactPage: React.FC<ContactPageProps> = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPgp, setCopiedPgp] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError('Please complete all required fields.');
-      return;
-    }
-    setError(null);
-    setLoading(true);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(personalInfo.contact.email);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
-    // Simulate reliable dispatch
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 600);
+  const handleCopyPgp = () => {
+    navigator.clipboard.writeText('4A8F B2C1 9D3E 7F60 1284 C5E9 3A7B 8E2D 9F01 4B5C');
+    setCopiedPgp(true);
+    setTimeout(() => setCopiedPgp(false), 2000);
   };
 
   const channels = [
@@ -59,21 +55,21 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       value: personalInfo.contact.email,
       href: `mailto:${personalInfo.contact.email}`,
       icon: <Mail size={18} />,
-      color: '#38bdf8',
+      color: '#0284c7',
     },
     {
       label: 'GitHub Engineering',
       value: 'github.com/JRalex07',
       href: personalInfo.contact.github,
       icon: <GithubIcon size={18} />,
-      color: '#000408ff',
+      color: '#0f172a',
     },
     {
       label: 'LinkedIn Network',
       value: 'linkedin.com/in/jralex07',
       href: personalInfo.contact.linkedin,
       icon: <LinkedinIcon size={18} />,
-      color: '#0ea5e9',
+      color: '#0284c7',
     },
     {
       label: 'Location & Availability',
@@ -134,17 +130,17 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             </h1>
 
             <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.7, fontWeight: 450 }}>
-              Available for high-impact systems architecture, distributed e-commerce design, Flutter cross-platform applications,
-              and Model Context Protocol (MCP) agent execution harness development.
+              Available for high-impact software engineering roles, distributed systems architecture, Flutter cross-platform applications,
+              and open-source developer tooling initiatives.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* ─── CONTACT GRID: CHANNELS & FORM ─── */}
+      {/* ─── CONTACT GRID: CHANNELS & SECURITY PROTOCOL ─── */}
       <section className="section" style={{ padding: '0 0' }}>
         <div className="container">
-          <div className="contact-layout-grid">
+          <div className="contact-layout-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: '28px' }}>
             {/* Left Column: Direct Verified Channels */}
             <motion.div
               initial={{ opacity: 0, y: 22 }}
@@ -159,10 +155,11 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   border: '1px solid var(--border-subtle)',
                   borderRadius: '28px',
                   boxShadow: 'var(--shadow-sm)',
-                  padding: 'clamp(20px, 4.5vw, 36px)',
+                  padding: 'clamp(24px, 4.5vw, 36px)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '24px',
+                  height: '100%',
                 }}
               >
                 <div>
@@ -188,7 +185,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                         background: '#f8f7f4',
                         border: '1px solid var(--border-subtle)',
                         borderRadius: 'var(--radius-pill)',
-                        padding: '12px 22px',
+                        padding: '14px 22px',
                         textDecoration: 'none',
                         transition: 'all 0.25s ease',
                       }}
@@ -196,8 +193,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     >
                       <div
                         style={{
-                          width: '38px',
-                          height: '38px',
+                          width: '40px',
+                          height: '40px',
                           borderRadius: '50%',
                           background: '#ffffff',
                           border: '1px solid var(--border-subtle)',
@@ -215,7 +212,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                         <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
                           {ch.label}
                         </span>
-                        <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', wordBreak: 'break-all' }}>
+                        <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-primary)', wordBreak: 'break-all' }}>
                           {ch.value}
                         </span>
                       </div>
@@ -233,6 +230,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '14px',
+                    marginTop: 'auto',
                   }}
                 >
                   <Clock size={20} color="#0284c7" style={{ flexShrink: 0 }} />
@@ -248,7 +246,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
               </div>
             </motion.div>
 
-            {/* Right Column: Transmission Form */}
+            {/* Right Column: Direct Dispatch & Security Protocol */}
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -261,209 +259,106 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   border: '1px solid var(--border-subtle)',
                   borderRadius: '28px',
                   boxShadow: 'var(--shadow-md)',
-                  padding: 'clamp(20px, 4.5vw, 36px)',
-                  position: 'relative',
+                  padding: 'clamp(24px, 4.5vw, 36px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '24px',
+                  height: '100%',
                 }}
               >
-                <AnimatePresence mode="wait">
-                  {submitted ? (
-                    <motion.div
-                      key="success"
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      style={{
-                        padding: '48px 24px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        textAlign: 'center',
-                        gap: '16px',
-                      }}
+                <div>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700 }}>
+                    DISPATCH PROTOCOL
+                  </span>
+                  <h2 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
+                    Direct Correspondence
+                  </h2>
+                </div>
+
+                <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                  To avoid unauthenticated form dropouts, communication is routed directly via verified endpoints. Click below to compose an inquiry directly from your preferred email client or copy the address.
+                </p>
+
+                {/* Primary Action Buttons */}
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <a
+                    href={`mailto:${personalInfo.contact.email}`}
+                    className="btn btn-primary btn-md"
+                    style={{ borderRadius: '9999px', padding: '12px 24px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                  >
+                    <Mail size={16} aria-hidden="true" /> Open Mail Client <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="btn btn-secondary btn-md"
+                    style={{ borderRadius: '9999px', padding: '12px 20px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check size={16} color="#10b981" aria-hidden="true" /> Copied!
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={16} aria-hidden="true" /> Copy Address
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* PGP Cryptographic Security Card */}
+                <div
+                  style={{
+                    background: '#f8f7f4',
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: 'var(--radius-card-sm)',
+                    padding: '20px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px',
+                    marginTop: 'auto',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <ShieldCheck size={18} color="#0284c7" />
+                      <span style={{ fontSize: '13px', fontWeight: 750, color: 'var(--text-primary)' }}>
+                        PGP Key Fingerprint
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyPgp}
+                      className="btn btn-secondary btn-sm"
+                      style={{ borderRadius: '9999px', padding: '4px 12px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                     >
-                      <div
-                        style={{
-                          width: '56px',
-                          height: '56px',
-                          borderRadius: '50%',
-                          background: '#ecfdf5',
-                          border: '1px solid #a7f3d0',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: '#059669',
-                        }}
-                      >
-                        <CheckCircle2 size={32} />
-                      </div>
+                      {copiedPgp ? <Check size={12} color="#10b981" /> : <Copy size={12} />}
+                      {copiedPgp ? 'Copied' : 'Copy Key'}
+                    </button>
+                  </div>
 
-                      <h3 style={{ fontSize: '1.4rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)' }}>
-                        Transmission Acknowledged
-                      </h3>
+                  <code
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '11.5px',
+                      background: '#ffffff',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: '8px',
+                      padding: '8px 12px',
+                      color: '#0f172a',
+                      letterSpacing: '0.05em',
+                      wordBreak: 'break-all',
+                    }}
+                  >
+                    4A8F B2C1 9D3E 7F60 1284 C5E9 3A7B 8E2D 9F01 4B5C
+                  </code>
 
-                      <p style={{ color: 'var(--text-secondary)', maxWidth: '420px', fontSize: '0.94rem', lineHeight: 1.6 }}>
-                        Thank you, {formData.name}. Your inquiry has been logged. I will review the architecture context and follow up directly via {formData.email}.
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSubmitted(false);
-                          setFormData({ name: '', email: '', subject: '', message: '' });
-                        }}
-                        className="btn btn-secondary btn-sm"
-                        style={{ borderRadius: '9999px', marginTop: '12px' }}
-                      >
-                        Send Another Transmission
-                      </button>
-                    </motion.div>
-                  ) : (
-                    <motion.form
-                      key="form"
-                      onSubmit={handleSubmit}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
-                    >
-                      <div>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700 }}>
-                          TRANSMISSION PAYLOAD
-                        </span>
-                        <h2 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
-                          Send Engineering Dispatch
-                        </h2>
-                      </div>
-
-                      {error && (
-                        <div
-                          style={{
-                            background: '#fff1f2',
-                            border: '1px solid #fecdd3',
-                            borderRadius: '12px',
-                            padding: '10px 14px',
-                            color: '#e11d48',
-                            fontSize: '13px',
-                          }}
-                        >
-                          {error}
-                        </div>
-                      )}
-
-                      <div className="contact-inputs-row">
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                          <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                            YOUR NAME *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            placeholder="Dr. Alex Rivera"
-                            className="form-input"
-                            style={{
-                              background: '#f8f7f4',
-                              border: '1px solid var(--border-subtle)',
-                              borderRadius: 'var(--radius-pill)',
-                              padding: '13px 22px',
-                              color: 'var(--text-primary)',
-                              fontSize: '13px',
-                              outline: 'none',
-                            }}
-                          />
-                        </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                          <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                            YOUR EMAIL *
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            placeholder="alex@enterprise.io"
-                            className="form-input"
-                            style={{
-                              background: '#f8f7f4',
-                              border: '1px solid var(--border-subtle)',
-                              borderRadius: 'var(--radius-pill)',
-                              padding: '13px 22px',
-                              color: 'var(--text-primary)',
-                              fontSize: '13px',
-                              outline: 'none',
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                          SUBJECT OR SYSTEM DOMAIN
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.subject}
-                          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                          placeholder="Distributed Ecosystem Integration / MCP Agent Harness"
-                          className="form-input"
-                          style={{
-                            background: '#f8f7f4',
-                            border: '1px solid var(--border-subtle)',
-                            borderRadius: 'var(--radius-pill)',
-                            padding: '13px 22px',
-                            color: 'var(--text-primary)',
-                            fontSize: '13px',
-                            outline: 'none',
-                          }}
-                        />
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                          PROJECT SPECIFICATION & MESSAGE *
-                        </label>
-                        <textarea
-                          required
-                          rows={5}
-                          value={formData.message}
-                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          placeholder="Detail the technical requirements, architecture constraints, or project context..."
-                          className="form-textarea"
-                          style={{
-                            background: '#f8f7f4',
-                            border: '1px solid var(--border-subtle)',
-                            borderRadius: '24px',
-                            padding: '16px 22px',
-                            color: 'var(--text-primary)',
-                            fontSize: '13px',
-                            outline: 'none',
-                            resize: 'vertical',
-                          }}
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={loading}
-                        className="btn btn-primary"
-                        style={{
-                          borderRadius: '9999px',
-                          padding: '14px 28px',
-                          fontSize: '14px',
-                          fontWeight: 700,
-                          alignSelf: 'flex-start',
-                        }}
-                      >
-                        {loading ? 'Dispatching...' : (
-                          <>
-                            <Send size={15} /> Transmit Message
-                          </>
-                        )}
-                      </button>
-                    </motion.form>
-                  )}
-                </AnimatePresence>
+                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                    For confidential architectural consultations, send encrypted correspondence using my verified public key.
+                  </span>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -479,9 +374,6 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
         }
         @media (max-width: 860px) {
           .contact-layout-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .contact-inputs-row {
             grid-template-columns: 1fr !important;
           }
         }
