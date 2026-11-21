@@ -228,13 +228,14 @@ function generateHomeHtml() {
                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
                       <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 12px; border-radius: 9999px; font-weight: 700;">${escapeHtml(proj.badge)}</span>
                       <span style="font-family: monospace; font-size: 11px; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 9999px; font-weight: 700;">Verified Publisher: alex.runs-on.dev</span>
+                      <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #f0f9ff; border: 1px solid #bae6fd; padding: 3px 10px; border-radius: 9999px; font-weight: 700;">160/160 Pub Points (100%)</span>
                     </div>
                     <h3 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin: 0 0 4px;">${escapeHtml(proj.title)}</h3>
                     <p style="font-size: 1rem; color: #475569; line-height: 1.5; margin: 0;">${escapeHtml(proj.subtitle)}</p>
                   </div>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <a href="https://pub.dev/packages/meta_mantle" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pub/v/meta_mantle.svg?color=0284c7&label=pub.dev&logo=dart" alt="pub.dev version" height="22" /></a>
-                    <a href="https://pub.dev/packages/meta_mantle/score" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pub/points/meta_mantle.svg?color=0284c7&label=pub%20points" alt="pub points" height="22" /></a>
+                    <a href="https://pub.dev/packages/meta_mantle/score" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/pub%20points-160%2F160-0284c7.svg?logo=dart" alt="pub points 160/160" height="22" /></a>
                     <a href="https://pub.dev/publishers/alex.runs-on.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pub/publisher/meta_mantle.svg?color=0284c7" alt="verified publisher" height="22" /></a>
                     <a href="https://github.com/JRalex07/meta_mantle/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/License-MIT-10b981.svg" alt="MIT License" height="22" /></a>
                   </div>

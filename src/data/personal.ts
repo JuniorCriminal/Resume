@@ -56,7 +56,7 @@ export const personalInfo: PersonalInfo = {
     }
   ],
   contact: {
-    email: "developer@cloudpower.store",
+    email: "jralex07.dev@gmail.com",
     github: "https://github.com/JRalex07",
     linkedin: "https://www.linkedin.com/in/jralex07/",
     location: "Global / Remote",

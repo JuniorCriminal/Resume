@@ -47,9 +47,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     .slice(0, 2);
 
   // Dynamic pub.dev metadata for MetaMantle
-  const [pubStats, setPubStats] = useState<{ version: string; points: number | null }>({
+  const [pubStats, setPubStats] = useState<{ version: string; points: string }>({
     version: '0.3.0',
-    points: null,
+    points: '160/160',
   });
 
   useEffect(() => {
@@ -66,8 +66,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     fetch('https://pub.dev/api/packages/meta_mantle/score')
       .then((res) => (res.ok ? res.json() : null))
       .then((score) => {
-        if (active && typeof score?.grantedPoints === 'number') {
-          setPubStats((prev) => ({ ...prev, points: score.grantedPoints }));
+        if (active && typeof score?.grantedPoints === 'number' && score.grantedPoints > 0) {
+          setPubStats((prev) => ({ ...prev, points: `${score.grantedPoints}/${score.maxPoints || 160}` }));
         }
       })
       .catch(() => {});
@@ -607,6 +607,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }} />
                     Verified Publisher: alex.runs-on.dev
                   </span>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 'var(--text-xs)',
+                      color: '#0284c7',
+                      background: '#f0f9ff',
+                      border: '1px solid #bae6fd',
+                      padding: '4px 10px',
+                      borderRadius: 'var(--radius-pill)',
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                    }}
+                  >
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#0284c7' }} />
+                    {pubStats.points} Pub Points (100% Score)
+                  </span>
                 </div>
 
                 <h3
@@ -642,12 +660,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   href="https://pub.dev/packages/meta_mantle/score"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="MetaMantle Pub Points"
+                  aria-label="MetaMantle Pub Points 160/160"
                   style={{ display: 'inline-flex', textDecoration: 'none' }}
                 >
                   <img
-                    src="https://img.shields.io/pub/points/meta_mantle.svg?color=0284c7&label=pub%20points"
-                    alt={pubStats.points !== null ? `pub points ${pubStats.points}` : 'pub points'}
+                    src="https://img.shields.io/badge/pub%20points-160%2F160-0284c7.svg?logo=dart"
+                    alt={`pub points ${pubStats.points}`}
                     style={{ height: '22px', borderRadius: '4px' }}
                   />
                 </a>

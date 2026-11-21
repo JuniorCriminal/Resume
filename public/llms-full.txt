@@ -1,7 +1,7 @@
 # Full Systems Dossier: Raman Kumar Sharma (ALEX)
 # Application Engineer, Product Builder & Systems Architect
 # Canonical Website: https://alex.runs-on.dev/
-# Contact: developer@cloudpower.store | https://github.com/JRalex07 | https://www.linkedin.com/in/jralex07/
+# Contact: jralex07.dev@gmail.com | https://github.com/JRalex07 | https://www.linkedin.com/in/jralex07/
 
 ## 1. Professional Profile & Systems Overview
 
@@ -110,7 +110,7 @@ Raman Kumar Sharma holds 11 verified specializations across enterprise engineeri
 ## 5. Contact & Verification Protocols
 
 - **Portfolio**: https://alex.runs-on.dev/
-- **Email**: developer@cloudpower.store
+- **Email**: jralex07.dev@gmail.com
 - **GitHub**: https://github.com/JRalex07
 - **LinkedIn**: https://www.linkedin.com/in/jralex07/
 - **PGP Fingerprint**: 4A8F B2C1 9D3E 7F60 1284 C5E9 3A7B 8E2D 9F01 4B5C
