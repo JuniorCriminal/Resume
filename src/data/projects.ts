@@ -1,8 +1,11 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: "Distributed Ecosystem" | "Agentic Systems" | "Mobile Engineering" | "Backend Systems" | "E-Commerce" | "Interactive Web Architecture";
+  category: "Distributed Ecosystem" | "Agentic Systems" | "Mobile Engineering" | "Backend Systems" | "E-Commerce" | "Interactive Web Architecture" | "Open-Source Infrastructure";
   badge: string;
   problem: string;
   solution: string;
@@ -16,6 +19,35 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "meta-mantle",
+    title: "MetaMantle — SEO Infrastructure for Flutter Web",
+    subtitle: "Open-source typed metadata management, static pre-rendering, and native Dart SSR framework for Flutter Web",
+    category: "Open-Source Infrastructure",
+    badge: "Open-Source Dart Package",
+    problem: "Single-page applications compiled with Flutter Web render onto an HTML5 canvas or WebAssembly target, leaving search engine crawlers and social scrapers without pre-rendered DOM metadata, social preview cards, or structured data payloads in the raw HTTP payload.",
+    solution: "Architected MetaMantle, an open-source developer framework combining reactive client-side DOM synchronization, a pre-rendering build engine for Flutter's build/web output, native request-time Dart SSR, and Multi-View hybrid DOM containers.",
+    architectureDetails: [
+      "Runtime Web DOM Engine: Synchronizes document head, canonical URLs, and Open Graph tags using modern package:web and dart:js_interop with Wasm compatibility.",
+      "Pre-Rendering Build CLI: Automatically generates XML sitemaps, robots.txt, and route-specific semantic HTML with client hydration synchronization.",
+      "Native Dart SSR Engine: Delivers sub-50ms server responses to search engine bots in pure Dart without headless browser memory overhead.",
+      "Typed Schema.org Builders: 13 strongly typed JSON-LD structured data generators with XSS-safe serialization."
+    ],
+    keyFeatures: [
+      "Published on pub.dev: https://pub.dev/packages/meta_mantle",
+      "Official documentation portal: https://metamantle.alex.runs-on.dev",
+      "Open-source GitHub repository: https://github.com/JRalex07/meta_mantle",
+      "Verified publisher on alex.runs-on.dev with 100% null-safe Dart 3+ compatibility"
+    ],
+    technologies: ["Dart", "Flutter", "Flutter Web", "SEO", "Semantic DOM", "Static Generation", "Native Dart SSR", "Wasm", "JSON-LD"],
+    liveUrl: "https://pub.dev/packages/meta_mantle",
+    secondaryUrl: {
+      label: "Documentation (metamantle.alex.runs-on.dev)",
+      url: "https://metamantle.alex.runs-on.dev"
+    },
+    githubUrl: "https://github.com/JRalex07/meta_mantle",
+    isFeatured: true
+  },
   {
     id: "cloudpower-ecosystem",
     title: "CloudPower Multi-App E-Commerce & Logistics Ecosystem",

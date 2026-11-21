@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Raman Kumar Sharma */
+
 /* ==========================================================
    COMPREHENSIVE RESPONSIVE STYLES
    Tailored for Mobile Devices (e.g. Oppo F25 Pro, iPhones, Galaxy),
@@ -124,11 +127,11 @@ body {
     width: 100% !important;
     max-width: 100% !important;
     height: 58px !important;
-    background: rgba(11, 15, 24, 0.88) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
-    border: 1px solid rgba(111, 182, 255, 0.22) !important;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(111, 182, 255, 0.1) !important;
+    border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08)) !important;
+    box-shadow: 0 6px 20px -2px rgba(18, 20, 23, 0.08) !important;
   }
 
     .liquid-glass-navbar>.liquid-glass-navbar-inner {

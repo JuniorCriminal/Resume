@@ -99,7 +99,7 @@ if (fs.existsSync(sitemapPath)) {
   const sitemap = fs.readFileSync(sitemapPath, 'utf8');
   assert(sitemap.startsWith('<?xml'), 'sitemap starts with XML declaration');
   assert(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), 'sitemap has valid urlset schema namespace');
-  
+
   // Verify all 17 required URLs are in sitemap
   for (const r of REQUIRED_ROUTES) {
     const expectedLoc = r.path === '/' ? `${BASE_DOMAIN}/` : `${BASE_DOMAIN}${r.path}`;
@@ -160,11 +160,11 @@ for (const r of REQUIRED_ROUTES) {
       const parsed = JSON.parse(jsonLdMatch[1]);
       assert(parsed['@context'] === 'https://schema.org', 'JSON-LD @context is https://schema.org');
       assert(Array.isArray(parsed['@graph']) && parsed['@graph'].length >= 3, `JSON-LD @graph contains >= 3 entities (got ${parsed['@graph']?.length})`);
-      
+
       const person = parsed['@graph'].find(x => x['@type'] === 'Person');
       assert(person && person.name === 'Raman Kumar Sharma', 'JSON-LD Person entity verified');
       assert(person && person.url === `${BASE_DOMAIN}/`, 'JSON-LD Person URL verified');
-      
+
       const website = parsed['@graph'].find(x => x['@type'] === 'WebSite');
       assert(website && website.url === `${BASE_DOMAIN}/`, 'JSON-LD WebSite entity verified');
     } catch (e) {

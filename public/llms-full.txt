@@ -52,6 +52,19 @@ His engineering approach emphasizes determinism, strict contract enforcement acr
   - Zero-privilege execution boundary protecting host machine integrity.
   - Integrated into autonomous agent workflows for deterministic code synthesis and test execution.
 
+### 2.5 MetaMantle — SEO & Metadata Infrastructure for Flutter Web
+- **pub.dev Package**: https://pub.dev/packages/meta_mantle (v0.3.0)
+- **Official Documentation**: https://metamantle.alex.runs-on.dev
+- **GitHub Repository**: https://github.com/JRalex07/meta_mantle
+- **Publisher**: alex.runs-on.dev (Verified Publisher)
+- **Technologies**: Dart, Flutter Web, WebAssembly, SEO, Semantic DOM, SSR, Shelf, JSON-LD.
+- **Problem Statement**: Canvas-based Flutter Web applications lack initial document metadata and pre-rendered markup, reducing discoverability by search engines and link preview scrapers.
+- **Architectural Solution**: Created a developer framework providing reactive browser head manipulation, pre-rendering CLI build tooling, native Dart server rendering, and multi-view hybrid containers.
+- **Quantifiable Impact**:
+  - Published on pub.dev under verified publisher alex.runs-on.dev.
+  - Enables direct crawler indexability for Flutter Web without third-party proxies.
+  - Fully compatible with modern Dart 3, Flutter 3.47+, and WebAssembly targets.
+
 ---
 
 ## 3. Verified Technical Credentials & Specializations

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
@@ -28,9 +31,22 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ maxWidth: '840px', display: 'flex', flexDirection: 'column', gap: '16px' }}
           >
-            <div className="section-kicker" style={{ width: 'fit-content' }}>
-              <span>[ + ] ARCHITECTURAL DISCIPLINE // SYSTEMS TRAJECTORY</span>
-            </div>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11px',
+                color: 'var(--accent-teal)',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                background: 'rgba(2, 132, 199, 0.08)',
+                border: '1px solid rgba(2, 132, 199, 0.22)',
+                padding: '4px 14px',
+                borderRadius: '9999px',
+                width: 'fit-content',
+              }}
+            >
+              ENGINEERING PHILOSOPHY & JOURNEY
+            </span>
 
             <h1
               style={{
@@ -56,7 +72,7 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
       {/* ─── BIO & PRINCIPLES SPLIT ─── */}
       <section className="section" style={{ padding: '0 0' }}>
         <div className="container">
-          <div className="about-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '32px' }}>
+          <div className="about-split-grid">
             {/* Left: Detailed Narrative & Focus Areas */}
             <motion.div
               initial={{ opacity: 0, y: 22 }}
@@ -68,27 +84,26 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
               <div
                 style={{
                   borderRadius: '24px',
-                  background: 'rgba(13, 18, 30, 0.78)',
-                  backdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(111, 182, 255, 0.16)',
-                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.5)',
-                  padding: 'clamp(20px, 4.5vw, 36px)',
+                  background: '#ffffff',
+                  border: '1px solid var(--border-subtle)',
+                  boxShadow: 'var(--shadow-sm)',
+                  padding: 'clamp(18px, 4.5vw, 36px)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '18px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-cyan)', fontWeight: 700, letterSpacing: '0.06em' }}>
-                    [ SYSTEMS_PERSPECTIVE.MD ]
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700 }}>
+                    SYSTEMS_PERSPECTIVE.MD
                   </span>
                   <span
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '11px',
                       color: 'var(--text-muted)',
-                      background: 'rgba(7, 10, 17, 0.8)',
-                      border: '1px solid rgba(111, 182, 255, 0.12)',
+                      background: 'var(--bg-inset)',
+                      border: '1px solid var(--border-subtle)',
                       padding: '3px 10px',
                       borderRadius: 'var(--radius-pill)',
                     }}
@@ -108,18 +123,17 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
               <div
                 style={{
                   borderRadius: '24px',
-                  background: 'rgba(13, 18, 30, 0.78)',
-                  backdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(111, 182, 255, 0.16)',
-                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.5)',
-                  padding: 'clamp(20px, 4.5vw, 36px)',
+                  background: '#ffffff',
+                  border: '1px solid var(--border-subtle)',
+                  boxShadow: 'var(--shadow-sm)',
+                  padding: '36px',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '16px',
                 }}
               >
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-cyan)', fontWeight: 700, letterSpacing: '0.06em' }}>
-                  [ CORE PRACTICAL COMPETENCIES ]
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700 }}>
+                  CORE PRACTICAL COMPETENCIES
                 </span>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }}>
@@ -130,8 +144,8 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '12px',
-                        background: '#070a11',
-                        border: '1px solid rgba(111, 182, 255, 0.14)',
+                        background: 'var(--bg-inset)',
+                        border: '1px solid var(--border-subtle)',
                         padding: '10px 18px',
                         borderRadius: 'var(--radius-pill)',
                       }}
@@ -141,11 +155,11 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                           width: '24px',
                           height: '24px',
                           borderRadius: '50%',
-                          background: 'rgba(111, 182, 255, 0.15)',
+                          background: 'rgba(2, 132, 199, 0.1)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: 'var(--accent-cyan)',
+                          color: 'var(--accent-teal)',
                           flexShrink: 0,
                         }}
                       >
@@ -168,24 +182,32 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
             >
-              <div className="section-kicker" style={{ width: 'fit-content' }}>
-                <span>GUIDING ENGINEERING INVARIANTS</span>
-              </div>
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontFamily: 'var(--font-mono)',
+                  color: 'var(--text-muted)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  fontWeight: 700,
+                }}
+              >
+                Guiding Engineering Principles
+              </span>
 
               {personalInfo.principles.map((principle, idx) => (
                 <div
                   key={idx}
                   className="liquid-glass-card"
                   style={{
-                    background: 'rgba(13, 18, 30, 0.78)',
-                    backdropFilter: 'blur(20px)',
-                    border: '1px solid rgba(111, 182, 255, 0.16)',
-                    borderRadius: '20px',
-                    padding: 'clamp(18px, 4vw, 24px)',
+                    background: 'var(--skeuo-plate-bg)',
+                    border: '1px solid var(--skeuo-plate-border)',
+                    borderRadius: 'var(--radius-card-sm)',
+                    padding: 'clamp(16px, 4vw, 24px)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                    boxShadow: 'var(--skeuo-plate-shadow)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -194,12 +216,12 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                         width: '32px',
                         height: '32px',
                         borderRadius: '50%',
-                        background: 'rgba(111, 182, 255, 0.12)',
-                        border: '1px solid rgba(111, 182, 255, 0.28)',
+                        background: 'rgba(2, 132, 199, 0.08)',
+                        border: '1px solid rgba(2, 132, 199, 0.22)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: 'var(--accent-cyan)',
+                        color: 'var(--accent-teal)',
                         fontFamily: 'var(--font-mono)',
                         fontWeight: 700,
                         fontSize: '12px',
@@ -231,10 +253,10 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ marginBottom: '32px' }}
           >
-            <div className="section-kicker" style={{ width: 'fit-content' }}>
-              <span>[ + ] CHRONOLOGICAL FLIGHT RECORD // MILESTONES</span>
-            </div>
-            <h2 style={{ fontSize: '2rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '8px' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 700, letterSpacing: '0.06em' }}>
+              CHRONOLOGICAL TRACK RECORD
+            </span>
+            <h2 style={{ fontSize: '2rem', fontFamily: 'var(--font-heading)', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
               Key Architecture & Certification Milestones
             </h2>
           </motion.div>
@@ -249,17 +271,16 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="timeline-row"
                 style={{
-                  background: 'rgba(13, 18, 30, 0.78)',
-                  backdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(111, 182, 255, 0.16)',
+                  background: '#ffffff',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '20px',
-                  padding: 'clamp(18px, 4vw, 24px) clamp(20px, 4vw, 32px)',
+                  padding: 'clamp(16px, 4vw, 24px) clamp(16px, 4vw, 28px)',
                   alignItems: 'center',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  boxShadow: 'var(--shadow-xs)',
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--accent-cyan)', fontFamily: 'var(--font-heading)' }}>
+                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--accent-teal)', fontFamily: 'var(--font-heading)' }}>
                     {milestone.year}
                   </div>
                   {milestone.quarter && (
@@ -273,9 +294,9 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                       marginTop: '6px',
                       fontSize: '10px',
                       fontFamily: 'var(--font-mono)',
-                      color: 'var(--accent-cyan)',
-                      background: 'rgba(111, 182, 255, 0.12)',
-                      border: '1px solid rgba(111, 182, 255, 0.25)',
+                      color: '#7c3aed',
+                      background: 'rgba(124, 58, 237, 0.08)',
+                      border: '1px solid rgba(124, 58, 237, 0.2)',
                       padding: '3px 10px',
                       borderRadius: 'var(--radius-pill)',
                     }}
@@ -288,7 +309,7 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                   <h3 style={{ fontSize: '1.15rem', fontFamily: 'var(--font-heading)', fontWeight: 750, color: 'var(--text-primary)' }}>
                     {milestone.title}
                   </h3>
-                  <div style={{ fontSize: '0.86rem', color: 'var(--accent-cyan)', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.86rem', color: 'var(--accent-teal)', fontWeight: 600 }}>
                     {milestone.subtitle}
                   </div>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
@@ -299,9 +320,9 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                       <span
                         key={t}
                         style={{
-                          background: 'rgba(11, 15, 24, 0.8)',
-                          border: '1px solid rgba(111, 182, 255, 0.14)',
-                          color: 'var(--text-secondary)',
+                          background: 'var(--bg-canvas)',
+                          border: '1px solid var(--border-subtle)',
+                          color: 'var(--text-muted)',
                           fontSize: '11px',
                           padding: '3px 10px',
                           borderRadius: 'var(--radius-pill)',

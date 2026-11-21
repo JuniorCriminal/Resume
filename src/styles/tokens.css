@@ -1,124 +1,124 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Raman Kumar Sharma */
+
 :root {
   /* ==========================================================
-     SELENE DESIGN SPECIFICATION TOKENS
-     Deep cosmic void, cool lunar regolith neutrals, earthrise cyan accents,
-     Michroma display titles, Manrope interface copy, IBM Plex Mono telemetry.
+     PREMIUM LIGHT-THEME DESIGN SYSTEM TOKENS
+     Curated warm off-white, strong charcoal typography, subtle stone surfaces,
+     and surgical electric sky / emerald accents.
      ========================================================== */
 
-  /* Cosmic Void & Deep Space Surfaces */
-  --bg-void: #05070c;            /* Deep Cosmic Abyss */
-  --bg-canvas: #07090e;          /* Atmospheric Space Canvas */
-  --bg-primary: #0b0f18;         /* Core Lunar Surface */
-  --bg-secondary: #0f1422;       /* Secondary Structural Plate */
-  --bg-card: rgba(13, 18, 30, 0.78); /* Translucent Deep Glass Card */
-  --bg-card-hover: rgba(18, 26, 44, 0.88); /* Luminous Hover Surface */
-  --bg-elevated: #131929;        /* Elevated Telemetry Console */
-  --bg-overlay: rgba(5, 7, 12, 0.85); /* Deep Void Backdrop */
-  --bg-inset: #070a11;           /* Debossed Sensor Well */
+  /* Canvas & Editorial Surface Plates */
+  --bg-canvas: #faf9f6;          /* Warm Alabaster / Chalk canvas */
+  --bg-primary: #ffffff;         /* Pure Optical White */
+  --bg-secondary: #f4f3ef;       /* Warm Stone / Porcelain */
+  --bg-card: #ffffff;            /* Crisp Card Surface */
+  --bg-card-hover: #fcfcfb;      /* Subtle Hover Luminescence */
+  --bg-elevated: #ffffff;        /* Elevated Popover Surface */
+  --bg-overlay: rgba(250, 249, 246, 0.88); /* Frost Backdrop */
+  --bg-inset: #f1f0eb;           /* Debossed Input / Well Plate */
 
   /* Border & Separation System */
-  --border-subtle: rgba(111, 182, 255, 0.12); /* Delicate Cyan Hairline */
-  --border-default: rgba(111, 182, 255, 0.18);/* Standard Technical Framing */
-  --border-card: rgba(111, 182, 255, 0.14);   /* Card Enclosure */
-  --border-focus: #6fb6ff;                     /* Earthrise Cyan Focus Ring */
-  --border-glow: rgba(111, 182, 255, 0.42);   /* Luminous Border Accent */
+  --border-subtle: #e7e5df;      /* Delicate Stone Hairline */
+  --border-default: #dcdad3;     /* Standard Framing */
+  --border-card: rgba(220, 218, 211, 0.8);
+  --border-focus: #0ea5e9;       /* Electric Sky Focus Ring */
 
-  /* Typography Colors (High Contrast Starlight & Regolith) */
-  --text-primary: #f0f4f8;       /* Starlight Pure Off-White */
-  --text-secondary: #8fa0b5;     /* Cool Lunar Gray / Regolith */
-  --text-muted: #5e6f84;         /* Technical Telemetry Slate */
-  --text-dim: #3d4a5d;           /* Subdued Hardware Markings */
-  --text-accent: #6fb6ff;        /* Earthrise Luminous Cyan */
+  /* High Legibility Editorial Charcoal Typography */
+  --text-primary: #121417;       /* Rich Deep Charcoal (Near-black) */
+  --text-secondary: #474a52;     /* Balanced Editorial Gray */
+  --text-muted: #6b707d;         /* Subtle Metadata Gray */
+  --text-dim: #9aa0ad;           /* Faint Tertiary / Labels */
+  --text-accent: #0284c7;        /* Focused Sapphire Cyan */
 
-  /* Curated SELENE Accent Palette */
-  --accent-cyan: #6fb6ff;        /* Earthrise Primary Cyan */
-  --accent-teal: #6fb6ff;        /* Mapped to Cyan for System Uniformity */
-  --accent-teal-dark: #38bdf8;
-  --accent-teal-soft: rgba(111, 182, 255, 0.12);
-  --accent-blue: #3b82f6;
-  --accent-indigo: #6366f1;
-  --accent-purple: #8b5cf6;
-  --accent-purple-soft: rgba(139, 92, 246, 0.12);
-  --accent-amber: #f59e0b;       /* Telemetry Solar Amber */
-  --accent-amber-soft: rgba(245, 158, 11, 0.12);
-  --accent-emerald: #10b981;     /* Operational Status Emerald */
-  --accent-emerald-soft: rgba(16, 185, 129, 0.12);
-  --accent-rose: #f43f5e;
+  /* Curated Accent Palette (Light Theme Vibrance) */
+  --accent-teal: #0284c7;        /* Sapphire Sky Blue */
+  --accent-teal-dark: #0369a1;
+  --accent-teal-soft: rgba(2, 132, 199, 0.08);
+  --accent-blue: #2563eb;
+  --accent-indigo: #4f46e5;
+  --accent-purple: #7c3aed;
+  --accent-purple-soft: rgba(124, 58, 237, 0.08);
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(217, 119, 6, 0.08);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.08);
+  --accent-rose: #e11d48;
 
-  /* Level 1: Sunken / Inset Plates (Sensor well, telemetry display, code blocks) */
-  --skeuo-inset-bg: #070a11;
-  --skeuo-inset-border: 1px solid rgba(111, 182, 255, 0.12);
-  --skeuo-inset-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.04);
+  /* Level 1: Sunken / Inset Plates (Search inputs, telemetry recess, code blocks) */
+  --skeuo-inset-bg: #f3f2ed;
+  --skeuo-inset-border: 1px solid #e2e0d8;
+  --skeuo-inset-shadow: inset 0 2px 4px rgba(18, 20, 23, 0.04), 0 1px 0 rgba(255, 255, 255, 0.8);
 
   /* Level 2: Raised Interactive Plates (Cards, Project Containers, Nav) */
-  --skeuo-plate-bg: rgba(13, 18, 30, 0.72);
-  --skeuo-plate-bg-hover: rgba(18, 25, 42, 0.84);
-  --skeuo-plate-border: 1px solid rgba(111, 182, 255, 0.14);
-  --skeuo-plate-border-hover: 1px solid rgba(111, 182, 255, 0.45);
-  --skeuo-plate-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5), 0 0 1px rgba(111, 182, 255, 0.2);
-  --skeuo-plate-shadow-hover: 0 16px 40px -4px rgba(0, 0, 0, 0.7), 0 0 24px rgba(111, 182, 255, 0.18);
+  --skeuo-plate-bg: #ffffff;
+  --skeuo-plate-bg-hover: #ffffff;
+  --skeuo-plate-border: 1px solid #e7e5df;
+  --skeuo-plate-border-hover: 1px solid #0284c7;
+  --skeuo-plate-shadow: 0 4px 20px -2px rgba(18, 20, 23, 0.05), 0 2px 6px -1px rgba(18, 20, 23, 0.03);
+  --skeuo-plate-shadow-hover: 0 16px 36px -6px rgba(18, 20, 23, 0.09), 0 6px 14px -2px rgba(18, 20, 23, 0.04), 0 0 0 1px rgba(2, 132, 199, 0.15);
 
-  /* Level 3: Prominent Chassis Plates (Modals, Feature Highlights) */
-  --skeuo-chassis-bg: #0f1422;
-  --skeuo-chassis-border: 1px solid rgba(111, 182, 255, 0.22);
-  --skeuo-chassis-shadow: 0 24px 64px -8px rgba(0, 0, 0, 0.8), 0 0 32px rgba(111, 182, 255, 0.15);
+  /* Level 3: Prominent Extruded Plates (Modals, Feature Highlights) */
+  --skeuo-chassis-bg: #ffffff;
+  --skeuo-chassis-border: 1px solid #dcdad3;
+  --skeuo-chassis-shadow: 0 24px 54px -10px rgba(18, 20, 23, 0.12), 0 8px 18px -4px rgba(18, 20, 23, 0.06);
 
   /* Tactile Physical Push Buttons */
-  --skeuo-btn-bg: rgba(18, 25, 42, 0.8);
-  --skeuo-btn-border: 1px solid rgba(111, 182, 255, 0.2);
-  --skeuo-btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --skeuo-btn-pressed: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+  --skeuo-btn-bg: #f8f7f4;
+  --skeuo-btn-border: 1px solid #dcdad3;
+  --skeuo-btn-shadow: 0 2px 5px rgba(18, 20, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --skeuo-btn-pressed: inset 0 2px 4px rgba(18, 20, 23, 0.08);
 
-  /* Primary Accent Push Button (Earthrise Glow) */
-  --skeuo-btn-primary-bg: #6fb6ff;
-  --skeuo-btn-primary-border: 1px solid #6fb6ff;
-  --skeuo-btn-primary-shadow: 0 0 20px rgba(111, 182, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  /* Primary Accent Push Button (Solid Deep Charcoal / Electric Sky) */
+  --skeuo-btn-primary-bg: #121417;
+  --skeuo-btn-primary-border: 1px solid #121417;
+  --skeuo-btn-primary-shadow: 0 4px 14px rgba(18, 20, 23, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 
   /* Mapped Glass/Skeuo Aliases */
   --glass-l1-bg: var(--skeuo-inset-bg);
-  --glass-l1-bg-hover: #0a0e17;
-  --glass-l1-blur: blur(8px);
+  --glass-l1-bg-hover: #ebe9e3;
+  --glass-l1-blur: none;
   --glass-l1-border: var(--skeuo-inset-border);
-  --glass-l1-border-hover: 1px solid rgba(111, 182, 255, 0.35);
+  --glass-l1-border-hover: 1px solid rgba(2, 132, 199, 0.4);
   --glass-l1-shadow: var(--skeuo-inset-shadow);
 
   --glass-l2-bg: var(--skeuo-plate-bg);
   --glass-l2-bg-hover: var(--skeuo-plate-bg-hover);
-  --glass-l2-blur: blur(12px);
+  --glass-l2-blur: none;
   --glass-l2-border: var(--skeuo-plate-border);
   --glass-l2-border-hover: var(--skeuo-plate-border-hover);
   --glass-l2-shadow: var(--skeuo-plate-shadow);
   --glass-l2-shadow-hover: var(--skeuo-plate-shadow-hover);
 
   --glass-l3-bg: var(--skeuo-chassis-bg);
-  --glass-l3-blur: blur(16px);
+  --glass-l3-blur: none;
   --glass-l3-border: var(--skeuo-chassis-border);
   --glass-l3-shadow: var(--skeuo-chassis-shadow);
 
   --glass-bg: var(--skeuo-plate-bg);
   --glass-bg-hover: var(--skeuo-plate-bg-hover);
   --glass-bg-active: var(--skeuo-btn-pressed);
-  --glass-bg-panel: rgba(13, 18, 30, 0.85);
-  --glass-bg-card: rgba(13, 18, 30, 0.75);
-  --glass-bg-nav: rgba(11, 15, 24, 0.82);
+  --glass-bg-panel: #ffffff;
+  --glass-bg-card: #ffffff;
+  --glass-bg-nav: rgba(255, 255, 255, 0.92);
 
   --glass-border: var(--skeuo-plate-border);
   --glass-border-hover: var(--skeuo-plate-border-hover);
-  --glass-border-highlight: 1px solid #6fb6ff;
+  --glass-border-highlight: 1px solid #0284c7;
   --glass-border-subtle: var(--border-subtle);
 
-  --glass-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  --glass-specular-accent: inset 0 1px 0 rgba(111, 182, 255, 0.4);
+  --glass-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-specular-accent: inset 0 1px 0 rgba(2, 132, 199, 0.35);
   --glass-shadow-sm: var(--skeuo-inset-shadow);
   --glass-shadow-md: var(--skeuo-plate-shadow);
   --glass-shadow-lg: var(--skeuo-chassis-shadow);
   --glass-shadow-hover: var(--skeuo-plate-shadow-hover);
 
   /* Neumorphism / Soft-Depth Aliases */
-  --nm-shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.4);
-  --nm-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
-  --nm-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.6);
-  --nm-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.75);
+  --nm-shadow-xs: 0 1px 3px rgba(18, 20, 23, 0.05);
+  --nm-shadow-sm: 0 2px 6px rgba(18, 20, 23, 0.06);
+  --nm-shadow-md: 0 6px 18px rgba(18, 20, 23, 0.07);
+  --nm-shadow-lg: 0 18px 40px rgba(18, 20, 23, 0.1);
   --nm-shadow-hover: var(--skeuo-plate-shadow-hover);
   --nm-shadow-active: var(--skeuo-btn-pressed);
   --nm-inset-xs: var(--skeuo-inset-shadow);
@@ -127,11 +127,11 @@
   --nm-border: 1px solid var(--border-subtle);
   --nm-border-inset: var(--skeuo-inset-border);
 
-  /* Typography Families (SELENE Specification) */
-  --font-display: 'Michroma', sans-serif;
-  --font-heading: 'Michroma', sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  /* Font Families */
+  --font-display: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Typography Scale */
   --text-xs: 0.75rem;
@@ -143,22 +143,22 @@
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
   --text-5xl: 3.25rem;
-  --text-hero: clamp(2.2rem, 5vw, 3.8rem);
+  --text-hero: clamp(2.4rem, 5.5vw, 4.25rem);
 
-  /* Refined Curvature Tokens (Balanced Pills & Engineered Rects) */
+  /* Refined Curvature Tokens (Balanced Pills & Soft Rects) */
   --radius-pill: 9999px;
   --radius-pill-sm: 9999px;
   --radius-pill-md: 9999px;
-  --radius-card-sm: 12px;
-  --radius-card: 18px;
-  --radius-card-lg: 24px;
-  --radius-card-xl: 32px;
+  --radius-card-sm: 16px;
+  --radius-card: 24px;
+  --radius-card-lg: 32px;
+  --radius-card-xl: 40px;
 
   --radius-xs: 9999px;
   --radius-sm: 9999px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
 
   /* Animation Easing & Durations */
   --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);

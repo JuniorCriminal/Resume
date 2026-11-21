@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
@@ -297,14 +300,13 @@ export const App: React.FC = () => {
               width: '46px',
               height: '46px',
               borderRadius: '50%',
-              background: 'rgba(13, 18, 30, 0.88)',
-              backdropFilter: 'blur(16px)',
-              border: '1px solid rgba(111, 182, 255, 0.3)',
-              boxShadow: '0 0 20px rgba(111, 182, 255, 0.25), 0 8px 24px rgba(0, 0, 0, 0.5)',
+              background: 'var(--skeuo-btn-bg)',
+              border: '1px solid var(--skeuo-plate-border)',
+              boxShadow: 'var(--skeuo-btn-shadow)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: 'var(--accent-cyan)',
+              color: 'var(--accent-teal)',
               cursor: 'pointer',
               fontSize: '18px',
               fontWeight: 700,

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 /**
  * MotionReveal — Utility components for smooth scroll-triggered animations.
  * Uses Framer Motion's useInView + variants for silky 60fps reveals.

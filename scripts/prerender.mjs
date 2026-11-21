@@ -58,7 +58,7 @@ function escapeHtmlWithLinks(str) {
         url = url.slice(0, -1);
       }
       const href = url.startsWith('http') ? url : `https://${url}`;
-      return `<a href="${href}" target="_blank" rel="noopener noreferrer" style="color: #6fb6ff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;">${url}</a>${trailing}`;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;">${url}</a>${trailing}`;
     }
   );
 }
@@ -93,26 +93,26 @@ function renderHeader(activePath) {
 // Generate shared persistent footer shell
 function renderFooter() {
   return `
-    <footer class="site-footer" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #0b0f18 0%, #070a11 50%, #05070c 100%); border-top: 1px solid rgba(111, 182, 255, 0.16); padding: 56px 0 0 0; margin-top: 60px;">
+    <footer class="site-footer" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 50%, #f1f5f9 100%); border-top: 1px solid var(--border-subtle, #e2e8f0); padding: 56px 0 0 0; margin-top: 60px;">
       <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px clamp(28px, 4.5vw, 48px); display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 2;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
           <div>
-            <div style="font-weight: 800; font-size: 18px; color: #f0f6fc; font-family: var(--font-heading);">${escapeHtml(personalInfo.name)}</div>
-            <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0;">${escapeHtml(personalInfo.tagline)}</p>
+            <div style="font-weight: 800; font-size: 18px; color: var(--text-primary, #0f172a);">${escapeHtml(personalInfo.name)}</div>
+            <p style="color: var(--text-muted, #64748b); font-size: 13px; margin: 4px 0 0;">${escapeHtml(personalInfo.tagline)}</p>
           </div>
           <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-            <a href="${escapeHtml(personalInfo.contact.github)}" target="_blank" rel="noopener noreferrer" style="color: #6fb6ff; text-decoration: none; font-size: 13px; font-weight: 600;">GitHub</a>
-            <a href="${escapeHtml(personalInfo.contact.linkedin)}" target="_blank" rel="noopener noreferrer" style="color: #6fb6ff; text-decoration: none; font-size: 13px; font-weight: 600;">LinkedIn</a>
-            <a href="mailto:${escapeHtml(personalInfo.contact.email)}" style="color: #6fb6ff; text-decoration: none; font-size: 13px; font-weight: 600;">${escapeHtml(personalInfo.contact.email)}</a>
-            <a href="/sitemap.xml" style="color: #94a3b8; text-decoration: none; font-size: 13px;">XML Sitemap</a>
+            <a href="${escapeHtml(personalInfo.contact.github)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-teal, #0284c7); text-decoration: none; font-size: 13px; font-weight: 600;">GitHub</a>
+            <a href="${escapeHtml(personalInfo.contact.linkedin)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-teal, #0284c7); text-decoration: none; font-size: 13px; font-weight: 600;">LinkedIn</a>
+            <a href="mailto:${escapeHtml(personalInfo.contact.email)}" style="color: var(--accent-teal, #0284c7); text-decoration: none; font-size: 13px; font-weight: 600;">${escapeHtml(personalInfo.contact.email)}</a>
+            <a href="/sitemap.xml" style="color: var(--text-muted, #64748b); text-decoration: none; font-size: 13px;">XML Sitemap</a>
           </div>
         </div>
-        <div class="footer-colophon-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; border-top: 1px solid rgba(111, 182, 255, 0.12); padding-top: 16px; position: relative; z-index: 3;">
+        <div class="footer-colophon-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; border-top: 1px solid var(--border-subtle, #e2e8f0); padding-top: 16px; position: relative; z-index: 3;">
           <div class="footer-colophon-left" style="display: flex; flex-direction: column; gap: 3px;">
-            <span class="footer-copyright" style="font-weight: 600; color: #f0f6fc;">© 2026 Raman Kumar Sharma. All rights reserved.</span>
-            <span class="footer-build-signature" style="font-family: monospace; font-size: 10.5px; color: #94a3b8;">Precision Architecture · Deterministic State Engineering</span>
+            <span class="footer-copyright" style="font-weight: 600; color: #0f172a;">© 2026 Raman Kumar Sharma. All rights reserved.</span>
+            <span class="footer-build-signature" style="font-family: monospace; font-size: 10.5px; color: #64748b;">Precision Skeuomorphic Architecture · Deterministic State Engineering</span>
           </div>
-          <span style="font-size: 12px; color: #94a3b8;">Verified Systems Archive • Deployed on GitHub Pages</span>
+          <span style="font-size: 12px; color: #64748b;">Verified Systems Archive • Deployed on GitHub Pages</span>
         </div>
       </div>
       <div class="footer-watermark-wrapper" aria-hidden="true">
@@ -124,30 +124,31 @@ function renderFooter() {
 
 // Route Content Generators
 function generateHomeHtml() {
-  const featuredProjects = projects.filter(p => p.isFeatured);
+  const featuredProjects = projects.filter(p => p.isFeatured && p.category !== 'Open-Source Infrastructure');
+  const openSourceProjects = projects.filter(p => p.category === 'Open-Source Infrastructure');
   const featuredCerts = specializations.slice(0, 3);
 
   return `
-    <div class="page-home" style="display: flex; flex-direction: column; gap: 64px;">
+    <div class="page-home" style="display: flex; flexDirection: column; gap: 64px;">
       <!-- Hero Section -->
       <section class="hero-section" style="padding: 48px 0 24px;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
           <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-            ${personalInfo.titles.map(t => `<span class="badge" style="background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.25); color: #6fb6ff; padding: 4px 14px; border-radius: 9999px; font-size: 11px; font-weight: 700; font-family: monospace;">${escapeHtml(t)}</span>`).join('')}
+            ${personalInfo.titles.map(t => `<span class="badge" style="background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.22); color: #0284c7; padding: 4px 14px; border-radius: 9999px; font-size: 11px; font-weight: 700; font-family: monospace;">${escapeHtml(t)}</span>`).join('')}
           </div>
-          <h1 style="font-size: clamp(2.4rem, 5vw, 3.8rem); font-family: var(--font-heading); font-weight: 900; line-height: 1.15; color: #f0f6fc; margin: 0 0 18px; letter-spacing: -0.02em;">
+          <h1 style="font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.15; color: #0f172a; margin: 0 0 18px; letter-spacing: -0.02em;">
             ${escapeHtml(personalInfo.name)}
           </h1>
-          <p style="font-size: clamp(1.1rem, 2vw, 1.35rem); color: #6fb6ff; font-weight: 600; line-height: 1.5; margin: 0 0 20px; max-width: 900px;">
+          <p style="font-size: clamp(1.1rem, 2vw, 1.35rem); color: #0284c7; font-weight: 600; line-height: 1.5; margin: 0 0 20px; max-width: 900px;">
             ${escapeHtml(personalInfo.tagline)}
           </p>
-          <div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px; color: #94a3b8; font-size: 1.05rem; line-height: 1.7; margin-bottom: 28px;">
+          <div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px; color: #475569; font-size: 1.05rem; line-height: 1.7; margin-bottom: 28px;">
             ${personalInfo.summary.map(s => `<p style="margin: 0;">${escapeHtml(s)}</p>`).join('')}
           </div>
           <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-            <a href="/projects" class="btn btn-primary" style="background: #6fb6ff; color: #05070c; text-decoration: none; padding: 12px 26px; border-radius: 9999px; font-weight: 750; font-size: 14px; box-shadow: 0 0 16px rgba(111, 182, 255, 0.4);">Explore Production Systems →</a>
-            <a href="/certifications" class="btn btn-secondary" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.22); color: #f0f6fc; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-weight: 650; font-size: 14px;">Verified Credentials (11)</a>
-            <a href="/contact" style="color: #6fb6ff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 16px;">Get In Touch</a>
+            <a href="/projects" class="btn btn-primary" style="background: #0284c7; color: #ffffff; text-decoration: none; padding: 12px 26px; border-radius: 9999px; font-weight: 700; font-size: 14px;">Explore Production Systems →</a>
+            <a href="/certifications" class="btn btn-secondary" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-weight: 700; font-size: 14px;">Verified Credentials (11)</a>
+            <a href="/contact" style="color: #0284c7; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 16px;">Get In Touch</a>
           </div>
         </div>
       </section>
@@ -155,11 +156,11 @@ function generateHomeHtml() {
       <!-- Architecture Focus Areas -->
       <section style="padding: 20px 0;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-          <h2 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 16px;">Core Architectural Focus Areas</h2>
+          <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 0 0 16px;">Core Architectural Focus Areas</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px;">
             ${personalInfo.focusAreas.map(fa => `
-              <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
-                <div style="font-weight: 700; font-size: 1rem; color: #f0f6fc;">${escapeHtml(fa)}</div>
+              <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <div style="font-weight: 700; font-size: 1rem; color: #0f172a;">${escapeHtml(fa)}</div>
               </div>
             `).join('')}
           </div>
@@ -171,38 +172,90 @@ function generateHomeHtml() {
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
             <div>
-              <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">[ + ] ENGINEERED CASE STUDIES</span>
-              <h2 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 4px 0 0;">Featured Production Systems</h2>
+              <span style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">ENGINEERED CASE STUDIES</span>
+              <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 4px 0 0;">Featured Production Systems</h2>
             </div>
-            <a href="/projects" style="color: #6fb6ff; text-decoration: none; font-weight: 700; font-size: 14px;">View All 6 Projects →</a>
+            <a href="/projects" style="color: #0284c7; text-decoration: none; font-weight: 700; font-size: 14px;">View All ${projects.length} Projects →</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 24px;">
-            ${featuredProjects.map((proj, idx) => `
-              <article style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.2); border-radius: 20px; padding: 28px; box-shadow: 0 8px 30px rgba(0,0,0,0.6);">
+            ${featuredProjects.map(proj => `
+              <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.05);">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
                   <div>
-                    <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.25); padding: 3px 10px; border-radius: 9999px; font-weight: 700;">SYS // 0${idx + 1} · ${escapeHtml(proj.category)}</span>
-                    <h3 style="font-size: 1.5rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 8px 0 4px;">${escapeHtml(proj.title)}</h3>
-                    <p style="color: #94a3b8; font-size: 1rem; margin: 0 0 14px;">${escapeHtml(proj.subtitle)}</p>
+                    <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 9999px; font-weight: 700;">${escapeHtml(proj.category)}</span>
+                    <h3 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 8px 0 4px;">${escapeHtml(proj.title)}</h3>
+                    <p style="color: #475569; font-size: 1rem; margin: 0 0 14px;">${escapeHtml(proj.subtitle)}</p>
                   </div>
                   <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    ${proj.liveUrl ? `<a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" style="background: #6fb6ff; color: #05070c; text-decoration: none; padding: 8px 18px; border-radius: 9999px; font-size: 12px; font-weight: 750;">Live Platform ↗</a>` : ''}
-                    ${proj.secondaryUrl ? `<a href="${escapeHtml(proj.secondaryUrl.url)}" target="_blank" rel="noopener noreferrer" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.2); color: #f0f6fc; text-decoration: none; padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 600;">${escapeHtml(proj.secondaryUrl.label)} ↗</a>` : ''}
-                    ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.2); color: #f0f6fc; text-decoration: none; padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 600;">GitHub ↗</a>` : ''}
+                    ${proj.liveUrl ? `<a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" style="background: #0284c7; color: #ffffff; text-decoration: none; padding: 8px 18px; border-radius: 9999px; font-size: 12px; font-weight: 700;">Live Platform ↗</a>` : ''}
+                    ${proj.secondaryUrl ? `<a href="${escapeHtml(proj.secondaryUrl.url)}" target="_blank" rel="noopener noreferrer" style="background: #f1f5f9; color: #0f172a; text-decoration: none; padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 600;">${escapeHtml(proj.secondaryUrl.label)} ↗</a>` : ''}
+                    ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; text-decoration: none; padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 600;">GitHub ↗</a>` : ''}
                   </div>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; background: #070a11; border: 1px solid rgba(111, 182, 255, 0.12); border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
                   <div>
-                    <strong style="font-size: 11px; font-family: monospace; color: #f59e0b; text-transform: uppercase;">[ ! ] Architecture Challenge:</strong>
-                    <p style="font-size: 0.9rem; color: #94a3b8; margin: 4px 0 0; line-height: 1.6;">${escapeHtmlWithLinks(proj.problem)}</p>
+                    <strong style="font-size: 11px; font-family: monospace; color: #d97706; text-transform: uppercase;">Problem:</strong>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 4px 0 0; line-height: 1.6;">${escapeHtmlWithLinks(proj.problem)}</p>
                   </div>
                   <div>
-                    <strong style="font-size: 11px; font-family: monospace; color: #10b981; text-transform: uppercase;">[ ✓ ] Engineered Solution:</strong>
-                    <p style="font-size: 0.9rem; color: #94a3b8; margin: 4px 0 0; line-height: 1.6;">${escapeHtmlWithLinks(proj.solution)}</p>
+                    <strong style="font-size: 11px; font-family: monospace; color: #059669; text-transform: uppercase;">Engineered Solution:</strong>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 4px 0 0; line-height: 1.6;">${escapeHtmlWithLinks(proj.solution)}</p>
                   </div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                  ${proj.technologies.map(t => `<span style="background: rgba(11, 15, 24, 0.8); border: 1px solid rgba(111, 182, 255, 0.14); color: #94a3b8; font-size: 11px; font-family: monospace; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(t)}</span>`).join('')}
+                  ${proj.technologies.map(t => `<span style="background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; font-size: 11px; font-family: monospace; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Source Engineering -->
+      <section style="padding: 20px 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+          <div style="margin-bottom: 24px;">
+            <span style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">OPEN SOURCE ENGINEERING · DEVELOPER INFRASTRUCTURE</span>
+            <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 4px 0 0;">Developer Infrastructure & Systems Tooling</h2>
+            <p style="font-size: 0.95rem; color: #475569; margin: 6px 0 0; line-height: 1.6; max-width: 780px;">Production-tested open-source Dart and Flutter developer infrastructure designed to solve real architectural bottlenecks in cross-platform crawlability, deterministic state synchronization, and native server rendering.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            ${openSourceProjects.map(proj => `
+              <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #0284c7, #10b981, #06b6d4, #0284c7);"></div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
+                  <div>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
+                      <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 12px; border-radius: 9999px; font-weight: 700;">${escapeHtml(proj.badge)}</span>
+                      <span style="font-family: monospace; font-size: 11px; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 9999px; font-weight: 700;">Verified Publisher: alex.runs-on.dev</span>
+                    </div>
+                    <h3 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin: 0 0 4px;">${escapeHtml(proj.title)}</h3>
+                    <p style="font-size: 1rem; color: #475569; line-height: 1.5; margin: 0;">${escapeHtml(proj.subtitle)}</p>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                    <a href="https://pub.dev/packages/meta_mantle" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pub/v/meta_mantle.svg?color=0284c7&label=pub.dev&logo=dart" alt="pub.dev version" height="22" /></a>
+                    <a href="https://pub.dev/packages/meta_mantle/score" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pub/points/meta_mantle.svg?color=0284c7&label=pub%20points" alt="pub points" height="22" /></a>
+                    <a href="https://pub.dev/publishers/alex.runs-on.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/pub/publisher/meta_mantle.svg?color=0284c7" alt="verified publisher" height="22" /></a>
+                    <a href="https://github.com/JRalex07/meta_mantle/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/License-MIT-10b981.svg" alt="MIT License" height="22" /></a>
+                  </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+                  <div>
+                    <strong style="font-size: 11px; font-family: monospace; color: #d97706; text-transform: uppercase;">Problem:</strong>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 4px 0 0; line-height: 1.6;">${escapeHtmlWithLinks(proj.problem)}</p>
+                  </div>
+                  <div>
+                    <strong style="font-size: 11px; font-family: monospace; color: #059669; text-transform: uppercase;">Engineered Solution:</strong>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 4px 0 0; line-height: 1.6;">${escapeHtmlWithLinks(proj.solution)}</p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+                  <a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" style="background: #0284c7; color: #ffffff; text-decoration: none; padding: 8px 18px; border-radius: 9999px; font-size: 12px; font-weight: 700;">View on pub.dev ↗</a>
+                  ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; text-decoration: none; padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 700;">Explore GitHub Repository ↗</a>` : ''}
+                  ${proj.secondaryUrl ? `<a href="${escapeHtml(proj.secondaryUrl.url)}" target="_blank" rel="noopener noreferrer" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; text-decoration: none; padding: 8px 16px; border-radius: 9999px; font-size: 12px; font-weight: 700;">Read Documentation ↗</a>` : ''}
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  ${proj.technologies.map(t => `<span style="background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; font-size: 11px; font-family: monospace; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(t)}</span>`).join('')}
                 </div>
               </article>
             `).join('')}
@@ -215,29 +268,29 @@ function generateHomeHtml() {
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
             <div>
-              <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">[ + ] VERIFIED COMPETENCIES</span>
-              <h2 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 4px 0 0;">Official Specializations Archive</h2>
+              <span style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">VERIFIED COMPETENCIES</span>
+              <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 4px 0 0;">Official Specializations Archive</h2>
             </div>
-            <a href="/certifications" style="color: #6fb6ff; text-decoration: none; font-weight: 700; font-size: 14px;">Browse All 11 Verified Certifications →</a>
+            <a href="/certifications" style="color: #0284c7; text-decoration: none; font-weight: 700; font-size: 14px;">Browse All 11 Verified Certifications →</a>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px;">
             ${featuredCerts.map(cert => `
-              <article style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+              <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-size: 11px; font-family: monospace; font-weight: 750; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 3px 10px; border-radius: 9999px;">${escapeHtml(cert.provider)}</span>
-                  <span style="font-size: 11px; font-family: monospace; color: #10b981; font-weight: 700;">● Verified Credential</span>
+                  <span style="font-size: 11px; font-weight: 750; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(cert.provider)}</span>
+                  <span style="font-size: 11px; color: #10b981; font-weight: 700;">● Verified Credential</span>
                 </div>
-                <h3 style="font-size: 1.2rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0;">
+                <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0;">
                   <a href="/certificate/${cert.id}" style="color: inherit; text-decoration: none;">${escapeHtml(cert.title)}</a>
                 </h3>
-                <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.6; margin: 0;">${escapeHtml(cert.summary)}</p>
-                <div style="font-family: monospace; font-size: 11px; color: #64748b; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(111, 182, 255, 0.12);">
+                <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0;">${escapeHtml(cert.summary)}</p>
+                <div style="font-family: monospace; font-size: 11px; color: #64748b; margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9;">
                   <div>ID: <strong>${escapeHtml(cert.credentialId)}</strong></div>
                   <div>Issued: ${escapeHtml(cert.issueDate)}</div>
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 6px;">
-                  <a href="/certificate/${cert.id}" style="color: #6fb6ff; text-decoration: none; font-weight: 700; font-size: 12px;">Inspect Details →</a>
-                  <a href="${escapeHtml(cert.verificationUrl)}" target="_blank" rel="noopener noreferrer" style="color: #94a3b8; text-decoration: none; font-size: 12px;">Verify Issuer ↗</a>
+                  <a href="/certificate/${cert.id}" style="color: #0284c7; text-decoration: none; font-weight: 700; font-size: 12px;">Inspect Details →</a>
+                  <a href="${escapeHtml(cert.verificationUrl)}" target="_blank" rel="noopener noreferrer" style="color: #64748b; text-decoration: none; font-size: 12px;">Verify Issuer ↗</a>
                 </div>
               </article>
             `).join('')}
@@ -248,12 +301,12 @@ function generateHomeHtml() {
       <!-- Engineering Principles -->
       <section style="padding: 20px 0;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-          <h2 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 18px;">Engineering Principles</h2>
+          <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 0 0 18px;">Engineering Principles</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px;">
             ${personalInfo.principles.map(p => `
-              <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
-                <h3 style="font-size: 1.05rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 8px;">${escapeHtml(p.title)}</h3>
-                <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.6; margin: 0;">${escapeHtml(p.desc)}</p>
+              <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                <h3 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0 0 8px;">${escapeHtml(p.title)}</h3>
+                <p style="font-size: 0.9rem; color: #64748b; line-height: 1.6; margin: 0;">${escapeHtml(p.desc)}</p>
               </div>
             `).join('')}
           </div>
@@ -267,48 +320,48 @@ function generateAboutHtml() {
   return `
     <div class="page-about" style="display: flex; flex-direction: column; gap: 48px; max-width: 1000px; margin: 0 auto; padding: 36px 20px;">
       <section>
-        <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 4px 14px; border-radius: 9999px; font-weight: 700;">[ + ] ENGINEERING PHILOSOPHY & PERSPECTIVE</span>
-        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-family: var(--font-heading); font-weight: 900; color: #f0f6fc; line-height: 1.2; margin: 12px 0 16px;">
+        <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 14px; border-radius: 9999px; font-weight: 700;">ENGINEERING PHILOSOPHY & PERSPECTIVE</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #0f172a; line-height: 1.2; margin: 12px 0 16px;">
           Architectural Discipline, Strict State Invariants & System Clarity
         </h1>
-        <p style="font-size: 1.15rem; color: #94a3b8; line-height: 1.7; margin: 0 0 28px;">
+        <p style="font-size: 1.15rem; color: #475569; line-height: 1.7; margin: 0 0 28px;">
           An in-depth perspective on how I reason through distributed systems, design deterministic execution harnesses, and coordinate multi-tier applications across web and mobile.
         </p>
       </section>
 
-      <section style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 20px; padding: 32px; box-shadow: 0 8px 30px rgba(0,0,0,0.6);">
-        <h2 style="font-size: 1.4rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 14px;">Systems Perspective & Background</h2>
-        <div style="display: flex; flex-direction: column; gap: 14px; color: #94a3b8; font-size: 1rem; line-height: 1.7;">
+      <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.05);">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin: 0 0 14px;">Systems Perspective & Background</h2>
+        <div style="display: flex; flex-direction: column; gap: 14px; color: #334155; font-size: 1rem; line-height: 1.7;">
           ${personalInfo.summary.map(s => `<p style="margin: 0;">${escapeHtml(s)}</p>`).join('')}
         </div>
       </section>
 
       <section style="display: flex; flex-direction: column; gap: 20px;">
-        <h2 style="font-size: 1.4rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0;">Core Architectural Principles</h2>
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin: 0;">Core Architectural Principles</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px;">
           ${personalInfo.principles.map(p => `
-            <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 16px; padding: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
-              <h3 style="font-size: 1.1rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 8px;">${escapeHtml(p.title)}</h3>
-              <p style="font-size: 0.92rem; color: #94a3b8; line-height: 1.6; margin: 0;">${escapeHtml(p.desc)}</p>
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px;">
+              <h3 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 8px;">${escapeHtml(p.title)}</h3>
+              <p style="font-size: 0.92rem; color: #64748b; line-height: 1.6; margin: 0;">${escapeHtml(p.desc)}</p>
             </div>
           `).join('')}
         </div>
       </section>
 
       <section style="display: flex; flex-direction: column; gap: 20px;">
-        <h2 style="font-size: 1.4rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0;">Milestone History & Track Record</h2>
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin: 0;">Milestone History & Track Record</h2>
         <div style="display: flex; flex-direction: column; gap: 16px;">
           ${timelineMilestones.map(m => `
-            <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px;">
               <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
-                <span style="font-family: monospace; font-size: 12px; font-weight: 800; color: #6fb6ff;">${escapeHtml(m.year)} ${escapeHtml(m.quarter || '')}</span>
-                <span style="font-size: 11px; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.2); padding: 2px 10px; border-radius: 9999px; color: #6fb6ff; font-weight: 600;">${escapeHtml(m.category)}</span>
+                <span style="font-family: monospace; font-size: 12px; font-weight: 800; color: #0284c7;">${escapeHtml(m.year)} ${escapeHtml(m.quarter || '')}</span>
+                <span style="font-size: 11px; background: #f1f5f9; padding: 2px 10px; border-radius: 9999px; color: #64748b; font-weight: 600;">${escapeHtml(m.category)}</span>
               </div>
-              <h3 style="font-size: 1.25rem; font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 6px 0 2px;">${escapeHtml(m.title)}</h3>
-              <div style="font-size: 0.95rem; color: #6fb6ff; font-weight: 600; margin-bottom: 8px;">${escapeHtml(m.subtitle)}</div>
-              <p style="font-size: 0.92rem; color: #94a3b8; line-height: 1.6; margin: 0 0 12px;">${escapeHtml(m.description)}</p>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 6px 0 2px;">${escapeHtml(m.title)}</h3>
+              <div style="font-size: 0.95rem; color: #0284c7; font-weight: 600; margin-bottom: 8px;">${escapeHtml(m.subtitle)}</div>
+              <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0 0 12px;">${escapeHtml(m.description)}</p>
               <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                ${m.tags.map(t => `<span style="font-family: monospace; font-size: 11px; background: rgba(11, 15, 24, 0.8); border: 1px solid rgba(111, 182, 255, 0.14); padding: 2px 8px; border-radius: 6px; color: #94a3b8;">${escapeHtml(t)}</span>`).join('')}
+                ${m.tags.map(t => `<span style="font-family: monospace; font-size: 11px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 6px; color: #64748b;">${escapeHtml(t)}</span>`).join('')}
               </div>
             </div>
           `).join('')}
@@ -322,50 +375,50 @@ function generateProjectsHtml() {
   return `
     <div class="page-projects" style="display: flex; flex-direction: column; gap: 48px; max-width: 1100px; margin: 0 auto; padding: 36px 20px;">
       <section>
-        <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 4px 14px; border-radius: 9999px; font-weight: 700;">[ + ] PRODUCTION SYSTEMS & CASE STUDIES</span>
-        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-family: var(--font-heading); font-weight: 900; color: #f0f6fc; line-height: 1.2; margin: 12px 0 16px;">
+        <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 14px; border-radius: 9999px; font-weight: 700;">PRODUCTION SYSTEMS & CASE STUDIES</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #0f172a; line-height: 1.2; margin: 12px 0 16px;">
           Engineered Deployments & Distributed Architectures
         </h1>
-        <p style="font-size: 1.15rem; color: #94a3b8; line-height: 1.7; margin: 0;">
+        <p style="font-size: 1.15rem; color: #475569; line-height: 1.7; margin: 0;">
           Inspect verified production systems built across mobile Flutter clients, synchronized multi-tier commerce portals, and standardized Model Context Protocol (MCP) agent execution runtimes. Every project documented here represents genuine architecture with real live deployments and verifiable source code.
         </p>
       </section>
 
       <section style="display: flex; flex-direction: column; gap: 32px;">
-        ${projects.map((proj, idx) => `
-          <article id="${escapeHtml(proj.id)}" style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.2); border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 8px 30px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 20px;">
+        ${projects.map(proj => `
+          <article id="${escapeHtml(proj.id)}" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 20px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
               <div>
                 <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
-                  <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.25); padding: 3px 10px; border-radius: 9999px; font-weight: 700;">SYS // 0${idx + 1} · ${escapeHtml(proj.category)}</span>
-                  <span style="font-family: monospace; font-size: 11px; color: #94a3b8; background: rgba(7, 10, 17, 0.8); border: 1px solid rgba(111, 182, 255, 0.12); padding: 3px 10px; border-radius: 9999px;">${escapeHtml(proj.badge)}</span>
+                  <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 9999px; font-weight: 700;">${escapeHtml(proj.category)}</span>
+                  <span style="font-family: monospace; font-size: 11px; color: #64748b; background: #f1f5f9; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(proj.badge)}</span>
                 </div>
-                <h2 style="font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 6px;">${escapeHtml(proj.title)}</h2>
-                <p style="font-size: 1rem; color: #94a3b8; margin: 0; line-height: 1.6;">${escapeHtml(proj.subtitle)}</p>
+                <h2 style="font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; color: #0f172a; margin: 0 0 6px;">${escapeHtml(proj.title)}</h2>
+                <p style="font-size: 1rem; color: #475569; margin: 0; line-height: 1.6;">${escapeHtml(proj.subtitle)}</p>
               </div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                ${proj.liveUrl ? `<a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" style="background: #6fb6ff; color: #05070c; text-decoration: none; padding: 9px 20px; border-radius: 9999px; font-size: 13px; font-weight: 750;">Live Deployment ↗</a>` : ''}
-                ${proj.secondaryUrl ? `<a href="${escapeHtml(proj.secondaryUrl.url)}" target="_blank" rel="noopener noreferrer" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.2); color: #f0f6fc; text-decoration: none; padding: 9px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;">${escapeHtml(proj.secondaryUrl.label)} ↗</a>` : ''}
-                ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.2); color: #f0f6fc; text-decoration: none; padding: 9px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;">GitHub Repository ↗</a>` : ''}
+                ${proj.liveUrl ? `<a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" style="background: #0284c7; color: #ffffff; text-decoration: none; padding: 9px 20px; border-radius: 9999px; font-size: 13px; font-weight: 700;">Live Deployment ↗</a>` : ''}
+                ${proj.secondaryUrl ? `<a href="${escapeHtml(proj.secondaryUrl.url)}" target="_blank" rel="noopener noreferrer" style="background: #f1f5f9; color: #0f172a; text-decoration: none; padding: 9px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;">${escapeHtml(proj.secondaryUrl.label)} ↗</a>` : ''}
+                ${proj.githubUrl ? `<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; text-decoration: none; padding: 9px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;">GitHub Repository ↗</a>` : ''}
               </div>
             </div>
 
             <!-- Problem / Solution -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; background: #070a11; border: 1px solid rgba(111, 182, 255, 0.12); border-radius: 16px; padding: 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px;">
               <div>
-                <strong style="font-size: 11px; font-family: monospace; color: #f59e0b; text-transform: uppercase;">[ ! ] Architecture Challenge & Problem:</strong>
-                <p style="font-size: 0.92rem; color: #94a3b8; line-height: 1.65; margin: 6px 0 0;">${escapeHtmlWithLinks(proj.problem)}</p>
+                <strong style="font-size: 11px; font-family: monospace; color: #d97706; text-transform: uppercase;">Architecture Challenge & Problem:</strong>
+                <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; margin: 6px 0 0;">${escapeHtmlWithLinks(proj.problem)}</p>
               </div>
               <div>
-                <strong style="font-size: 11px; font-family: monospace; color: #10b981; text-transform: uppercase;">[ ✓ ] Engineered Solution & Invariants:</strong>
-                <p style="font-size: 0.92rem; color: #94a3b8; line-height: 1.65; margin: 6px 0 0;">${escapeHtmlWithLinks(proj.solution)}</p>
+                <strong style="font-size: 11px; font-family: monospace; color: #059669; text-transform: uppercase;">Engineered Solution & Invariants:</strong>
+                <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; margin: 6px 0 0;">${escapeHtmlWithLinks(proj.solution)}</p>
               </div>
             </div>
 
             <!-- Specifications -->
-            <div style="background: rgba(7, 10, 17, 0.85); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 14px; padding: 20px;">
-              <div style="font-family: monospace; font-size: 11px; color: #6fb6ff; font-weight: 700; margin-bottom: 12px; text-transform: uppercase;">[ System Specifications & Architectural Invariants ]</div>
-              <ul style="margin: 0; padding-left: 20px; color: #94a3b8; font-size: 0.92rem; line-height: 1.7;">
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px;">
+              <div style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700; margin-bottom: 12px; text-transform: uppercase;">System Specifications & Architectural Invariants:</div>
+              <ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 0.92rem; line-height: 1.7;">
                 ${proj.architectureDetails.map(d => `<li>${escapeHtmlWithLinks(d)}</li>`).join('')}
               </ul>
             </div>
@@ -373,14 +426,14 @@ function generateProjectsHtml() {
             <!-- Key Features -->
             <div>
               <div style="font-family: monospace; font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">Key Capabilities:</div>
-              <ul style="margin: 0; padding-left: 20px; color: #94a3b8; font-size: 0.92rem; line-height: 1.7;">
+              <ul style="margin: 0; padding-left: 20px; color: #475569; font-size: 0.92rem; line-height: 1.7;">
                 ${proj.keyFeatures.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
               </ul>
             </div>
 
             <!-- Tech stack -->
-            <div style="border-top: 1px solid rgba(111, 182, 255, 0.12); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
-              ${proj.technologies.map(t => `<span style="font-family: monospace; font-size: 11.5px; background: rgba(11, 15, 24, 0.8); border: 1px solid rgba(111, 182, 255, 0.14); padding: 4px 12px; border-radius: 9999px; color: #94a3b8;">${escapeHtml(t)}</span>`).join('')}
+            <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+              ${proj.technologies.map(t => `<span style="font-family: monospace; font-size: 11.5px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 12px; border-radius: 9999px; color: #334155;">${escapeHtml(t)}</span>`).join('')}
             </div>
           </article>
         `).join('')}
@@ -393,73 +446,73 @@ function generateCertificationsHtml() {
   return `
     <div class="page-certifications" style="display: flex; flex-direction: column; gap: 48px; max-width: 1100px; margin: 0 auto; padding: 36px 20px;">
       <section>
-        <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 4px 14px; border-radius: 9999px; font-weight: 700;">[ + ] OFFICIAL CERTIFIED COMPETENCIES</span>
-        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-family: var(--font-heading); font-weight: 900; color: #f0f6fc; line-height: 1.2; margin: 12px 0 16px;">
+        <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 14px; border-radius: 9999px; font-weight: 700;">OFFICIAL CERTIFIED COMPETENCIES</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #0f172a; line-height: 1.2; margin: 12px 0 16px;">
           Verified Specializations & Technical Curriculums
         </h1>
-        <p style="font-size: 1.15rem; color: #94a3b8; line-height: 1.7; margin: 0;">
+        <p style="font-size: 1.15rem; color: #475569; line-height: 1.7; margin: 0;">
           Explore 11 verified specializations issued by Microsoft Learn and Tutedude covering Agentic SDLC Integration, Model Context Protocol (MCP) tooling environments, high-concurrency systems, mobile engineering, and data analytics. Every credential is authenticated with verifiable ID records and public issuer certificates.
         </p>
       </section>
 
       <section style="display: flex; flex-direction: column; gap: 32px;">
         ${specializations.map((cert, idx) => `
-          <article id="${escapeHtml(cert.id)}" style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 8px 30px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 20px;">
+          <article id="${escapeHtml(cert.id)}" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 20px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
               <div>
                 <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
-                  <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 3px 10px; border-radius: 9999px; font-weight: 700;">${escapeHtml(cert.provider)}</span>
-                  <span style="font-family: monospace; font-size: 11px; color: #94a3b8; background: rgba(7, 10, 17, 0.8); border: 1px solid rgba(111, 182, 255, 0.12); padding: 3px 10px; border-radius: 9999px;">${escapeHtml(cert.category)}</span>
-                  <span style="font-size: 11px; font-family: monospace; color: #10b981; font-weight: 700;">● Verified Credential</span>
+                  <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 9999px; font-weight: 700;">${escapeHtml(cert.provider)}</span>
+                  <span style="font-family: monospace; font-size: 11px; color: #64748b; background: #f1f5f9; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(cert.category)}</span>
+                  <span style="font-size: 11px; color: #10b981; font-weight: 700;">● Verified Credential</span>
                 </div>
-                <h2 style="font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-family: var(--font-heading); font-weight: 800; color: #f0f6fc; margin: 0 0 6px;">
+                <h2 style="font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 800; color: #0f172a; margin: 0 0 6px;">
                   <a href="/certificate/${cert.id}" style="color: inherit; text-decoration: none;">${escapeHtml(cert.title)}</a>
                 </h2>
-                <p style="font-size: 1rem; color: #94a3b8; margin: 0; line-height: 1.6;">${escapeHtml(cert.summary)}</p>
+                <p style="font-size: 1rem; color: #475569; margin: 0; line-height: 1.6;">${escapeHtml(cert.summary)}</p>
               </div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="/certificate/${cert.id}" style="background: #6fb6ff; color: #05070c; text-decoration: none; padding: 8px 20px; border-radius: 9999px; font-size: 13px; font-weight: 750;">Inspect Full Syllabus →</a>
-                <a href="${escapeHtml(cert.verificationUrl)}" target="_blank" rel="noopener noreferrer" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.2); color: #f0f6fc; text-decoration: none; padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;">Verify on ${escapeHtml(cert.provider)} ↗</a>
+                <a href="/certificate/${cert.id}" style="background: #0284c7; color: #ffffff; text-decoration: none; padding: 8px 20px; border-radius: 9999px; font-size: 13px; font-weight: 700;">Inspect Full Syllabus →</a>
+                <a href="${escapeHtml(cert.verificationUrl)}" target="_blank" rel="noopener noreferrer" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; text-decoration: none; padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;">Verify on ${escapeHtml(cert.provider)} ↗</a>
               </div>
             </div>
 
             <!-- Credential Facts Grid -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; background: #070a11; border: 1px solid rgba(111, 182, 255, 0.12); border-radius: 12px; padding: 16px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
               <div>
                 <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Credential ID:</span>
-                <div style="font-family: monospace; font-size: 12px; font-weight: 700; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.credentialId)}</div>
+                <div style="font-family: monospace; font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.credentialId)}</div>
               </div>
               <div>
                 <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Issue Date:</span>
-                <div style="font-size: 12px; font-weight: 700; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.issueDate)}</div>
+                <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.issueDate)}</div>
               </div>
               <div>
                 <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Curriculum Duration:</span>
-                <div style="font-size: 12px; font-weight: 700; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.hours)}</div>
+                <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.hours)}</div>
               </div>
               <div>
                 <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Issuing Organization:</span>
-                <div style="font-size: 12px; font-weight: 700; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.provider)}</div>
+                <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.provider)}</div>
               </div>
             </div>
 
             <!-- Applied Competency -->
-            <div style="background: rgba(7, 10, 17, 0.85); border: 1px solid rgba(111, 182, 255, 0.14); border-radius: 12px; padding: 16px;">
-              <strong style="font-size: 11px; font-family: monospace; color: #6fb6ff; text-transform: uppercase;">[ Applied Competency ]</strong>
-              <p style="font-size: 0.95rem; color: #f0f6fc; margin: 4px 0 0; font-weight: 600; line-height: 1.6;">${escapeHtml(cert.appliedCompetency)}</p>
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
+              <strong style="font-size: 11px; font-family: monospace; color: #0284c7; text-transform: uppercase;">Applied Competency:</strong>
+              <p style="font-size: 0.95rem; color: #1e293b; margin: 4px 0 0; font-weight: 600; line-height: 1.6;">${escapeHtml(cert.appliedCompetency)}</p>
             </div>
 
             <!-- Syllabus Modules -->
             <div>
               <div style="font-family: monospace; font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">Mastered Curriculum & Syllabus:</div>
-              <ol style="margin: 0; padding-left: 20px; color: #94a3b8; font-size: 0.92rem; line-height: 1.7;">
+              <ol style="margin: 0; padding-left: 20px; color: #475569; font-size: 0.92rem; line-height: 1.7;">
                 ${cert.syllabus.map(m => `<li>${escapeHtml(m)}</li>`).join('')}
               </ol>
             </div>
 
             <!-- Topics -->
-            <div style="border-top: 1px solid rgba(111, 182, 255, 0.12); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
-              ${cert.topics.map(t => `<span style="font-family: monospace; font-size: 11px; background: rgba(11, 15, 24, 0.8); border: 1px solid rgba(111, 182, 255, 0.14); padding: 3px 10px; border-radius: 9999px; color: #94a3b8;">${escapeHtml(t)}</span>`).join('')}
+            <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+              ${cert.topics.map(t => `<span style="font-family: monospace; font-size: 11px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 3px 10px; border-radius: 9999px; color: #475569;">${escapeHtml(t)}</span>`).join('')}
             </div>
           </article>
         `).join('')}
@@ -475,48 +528,48 @@ function generateCertificateDetailHtml(cert) {
 
   return `
     <div class="page-certificate-detail" style="max-width: 1000px; margin: 0 auto; padding: 36px 20px; display: flex; flex-direction: column; gap: 32px;">
-      <nav aria-label="Breadcrumb" style="font-size: 12px; font-family: monospace; color: #64748b; display: flex; gap: 8px; align-items: center;">
-        <a href="/" style="color: #6fb6ff; text-decoration: none;">Home</a>
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: #64748b; display: flex; gap: 8px; align-items: center;">
+        <a href="/" style="color: #0284c7; text-decoration: none;">Home</a>
         <span>/</span>
-        <a href="/certifications" style="color: #6fb6ff; text-decoration: none;">Certifications</a>
+        <a href="/certifications" style="color: #0284c7; text-decoration: none;">Certifications</a>
         <span>/</span>
-        <span style="color: #f0f6fc; font-weight: 600;">${escapeHtml(cert.title)}</span>
+        <span style="color: #0f172a; font-weight: 600;">${escapeHtml(cert.title)}</span>
       </nav>
 
-      <section style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 8px 30px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 18px;">
+      <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 18px;">
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 4px 12px; border-radius: 9999px; font-weight: 700;">${escapeHtml(cert.provider)}</span>
-          <span style="font-family: monospace; font-size: 11px; color: #94a3b8; background: rgba(7, 10, 17, 0.8); border: 1px solid rgba(111, 182, 255, 0.12); padding: 4px 12px; border-radius: 9999px;">${escapeHtml(cert.category)}</span>
-          <span style="font-size: 11px; font-family: monospace; color: #10b981; font-weight: 700;">● Verified Completion Credential</span>
+          <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 12px; border-radius: 9999px; font-weight: 700;">${escapeHtml(cert.provider)}</span>
+          <span style="font-family: monospace; font-size: 11px; color: #64748b; background: #f1f5f9; padding: 4px 12px; border-radius: 9999px;">${escapeHtml(cert.category)}</span>
+          <span style="font-size: 11px; color: #10b981; font-weight: 700;">● Verified Completion Credential</span>
         </div>
-        <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-family: var(--font-heading); font-weight: 900; color: #f0f6fc; margin: 0; line-height: 1.25;">
+        <h1 style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: #0f172a; margin: 0; line-height: 1.25;">
           ${escapeHtml(cert.title)}
         </h1>
-        <p style="font-size: 1.1rem; color: #94a3b8; line-height: 1.7; margin: 0;">
+        <p style="font-size: 1.1rem; color: #475569; line-height: 1.7; margin: 0;">
           ${escapeHtml(cert.summary)}
         </p>
 
         <!-- Authority Metadata -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: #070a11; border: 1px solid rgba(111, 182, 255, 0.12); border-radius: 16px; padding: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px;">
           <div>
             <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Certified Candidate:</span>
-            <div style="font-size: 13px; font-weight: 800; color: #f0f6fc; margin-top: 2px;">Raman Kumar Sharma</div>
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 2px;">Raman Kumar Sharma</div>
           </div>
           <div>
             <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Issuing Organization:</span>
-            <div style="font-size: 13px; font-weight: 800; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.provider)}</div>
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.provider)}</div>
           </div>
           <div>
             <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Credential Identifier:</span>
-            <div style="font-family: monospace; font-size: 13px; font-weight: 800; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.credentialId)}</div>
+            <div style="font-family: monospace; font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.credentialId)}</div>
           </div>
           <div>
             <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Date Awarded:</span>
-            <div style="font-size: 13px; font-weight: 800; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.issueDate)}</div>
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.issueDate)}</div>
           </div>
           <div>
             <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Curriculum Duration:</span>
-            <div style="font-size: 13px; font-weight: 800; color: #f0f6fc; margin-top: 2px;">${escapeHtml(cert.hours)}</div>
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(cert.hours)}</div>
           </div>
           <div>
             <span style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Authentication Status:</span>
@@ -526,36 +579,36 @@ function generateCertificateDetailHtml(cert) {
 
         <!-- Verification Action -->
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="${escapeHtml(cert.verificationUrl)}" target="_blank" rel="noopener noreferrer" style="background: #6fb6ff; color: #05070c; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-weight: 750; font-size: 14px;">Verify Authenticity on ${escapeHtml(cert.provider)} ↗</a>
-          <a href="/certifications" style="background: rgba(13, 18, 30, 0.8); border: 1px solid rgba(111, 182, 255, 0.2); color: #f0f6fc; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-weight: 600; font-size: 14px;">← Back to All Certifications</a>
+          <a href="${escapeHtml(cert.verificationUrl)}" target="_blank" rel="noopener noreferrer" style="background: #0284c7; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-weight: 700; font-size: 14px;">Verify Authenticity on ${escapeHtml(cert.provider)} ↗</a>
+          <a href="/certifications" style="background: #f1f5f9; color: #0f172a; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-weight: 600; font-size: 14px;">← Back to All Certifications</a>
         </div>
       </section>
 
       <!-- Competency & Syllabus Breakdown -->
       <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px;">
-        <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 20px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
-          <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; font-weight: 700; text-transform: uppercase;">[ Applied Engineering Competency ]</span>
-          <p style="font-size: 1.05rem; color: #f0f6fc; font-weight: 700; line-height: 1.6; margin: 10px 0 16px;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+          <span style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700; text-transform: uppercase;">Applied Engineering Competency</span>
+          <p style="font-size: 1.05rem; color: #0f172a; font-weight: 700; line-height: 1.6; margin: 10px 0 16px;">
             ${escapeHtml(cert.appliedCompetency)}
           </p>
           <div style="font-family: monospace; font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">Proficiencies & Topics:</div>
           <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-            ${cert.topics.map(t => `<span style="font-family: monospace; font-size: 11.5px; background: rgba(11, 15, 24, 0.8); border: 1px solid rgba(111, 182, 255, 0.14); padding: 4px 10px; border-radius: 6px; color: #94a3b8;">${escapeHtml(t)}</span>`).join('')}
+            ${cert.topics.map(t => `<span style="font-family: monospace; font-size: 11.5px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 6px; color: #334155;">${escapeHtml(t)}</span>`).join('')}
           </div>
         </div>
 
-        <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 20px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
-          <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; font-weight: 700; text-transform: uppercase;">Mastered Curriculum & Syllabus Modules</span>
-          <ol style="margin: 12px 0 0; padding-left: 20px; color: #94a3b8; font-size: 0.95rem; line-height: 1.8;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+          <span style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700; text-transform: uppercase;">Mastered Curriculum & Syllabus Modules</span>
+          <ol style="margin: 12px 0 0; padding-left: 20px; color: #334155; font-size: 0.95rem; line-height: 1.8;">
             ${cert.syllabus.map(m => `<li>${escapeHtml(m)}</li>`).join('')}
           </ol>
         </div>
       </section>
 
       <!-- Prev / Next Navigation -->
-      <nav aria-label="Adjacent Credentials" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(111, 182, 255, 0.12); padding-top: 20px; flex-wrap: wrap; gap: 12px;">
-        ${prevCert ? `<a href="/certificate/${prevCert.id}" style="color: #6fb6ff; text-decoration: none; font-weight: 700; font-size: 13px;">← Previous: ${escapeHtml(prevCert.title)}</a>` : '<div></div>'}
-        ${nextCert ? `<a href="/certificate/${nextCert.id}" style="color: #6fb6ff; text-decoration: none; font-weight: 700; font-size: 13px;">Next: ${escapeHtml(nextCert.title)} →</a>` : '<div></div>'}
+      <nav aria-label="Adjacent Credentials" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 20px; flex-wrap: wrap; gap: 12px;">
+        ${prevCert ? `<a href="/certificate/${prevCert.id}" style="color: #0284c7; text-decoration: none; font-weight: 700; font-size: 13px;">← Previous: ${escapeHtml(prevCert.title)}</a>` : '<div></div>'}
+        ${nextCert ? `<a href="/certificate/${nextCert.id}" style="color: #0284c7; text-decoration: none; font-weight: 700; font-size: 13px;">Next: ${escapeHtml(nextCert.title)} →</a>` : '<div></div>'}
       </nav>
     </div>
   `;
@@ -565,43 +618,43 @@ function generateContactHtml() {
   return `
     <div class="page-contact" style="max-width: 900px; margin: 0 auto; padding: 36px 20px; display: flex; flex-direction: column; gap: 40px;">
       <section>
-        <span style="font-family: monospace; font-size: 11px; color: #6fb6ff; background: rgba(111, 182, 255, 0.1); border: 1px solid rgba(111, 182, 255, 0.22); padding: 4px 14px; border-radius: 9999px; font-weight: 700;">[ + ] TELEMETRY DISPATCH & INQUIRIES</span>
-        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-family: var(--font-heading); font-weight: 900; color: #f0f6fc; line-height: 1.2; margin: 12px 0 16px;">
+        <span style="font-family: monospace; font-size: 11px; color: #0284c7; background: #e0f2fe; padding: 4px 14px; border-radius: 9999px; font-weight: 700;">ENGINEERING INQUIRIES & COLLABORATION</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #0f172a; line-height: 1.2; margin: 12px 0 16px;">
           Direct Engineering Communication & Inquiries
         </h1>
-        <p style="font-size: 1.15rem; color: #94a3b8; line-height: 1.7; margin: 0;">
+        <p style="font-size: 1.15rem; color: #475569; line-height: 1.7; margin: 0;">
           Available for high-impact software engineering roles, mobile architecture initiatives with Flutter, and enterprise Model Context Protocol (MCP) agent integrations.
         </p>
       </section>
 
       <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px;">
-        <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
           <div style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Direct Email</div>
-          <div style="font-size: 1.05rem; font-weight: 800; color: #f0f6fc; margin: 6px 0;">
-            <a href="mailto:${escapeHtml(personalInfo.contact.email)}" style="color: #6fb6ff; text-decoration: none;">${escapeHtml(personalInfo.contact.email)}</a>
+          <div style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 6px 0;">
+            <a href="mailto:${escapeHtml(personalInfo.contact.email)}" style="color: #0284c7; text-decoration: none;">${escapeHtml(personalInfo.contact.email)}</a>
           </div>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">Inquiries, contracts, and architecture reviews</p>
+          <p style="font-size: 0.85rem; color: #64748b; margin: 0;">Inquiries, contracts, and architecture reviews</p>
         </div>
 
-        <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
           <div style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">GitHub Engineering</div>
-          <div style="font-size: 1.05rem; font-weight: 800; color: #f0f6fc; margin: 6px 0;">
-            <a href="${escapeHtml(personalInfo.contact.github)}" target="_blank" rel="noopener noreferrer" style="color: #6fb6ff; text-decoration: none;">github.com/JRalex07 ↗</a>
+          <div style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 6px 0;">
+            <a href="${escapeHtml(personalInfo.contact.github)}" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: none;">github.com/JRalex07 ↗</a>
           </div>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">Public codebases, architectures & contributions</p>
+          <p style="font-size: 0.85rem; color: #64748b; margin: 0;">Public codebases, architectures & contributions</p>
         </div>
 
-        <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
           <div style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">LinkedIn Network</div>
-          <div style="font-size: 1.05rem; font-weight: 800; color: #f0f6fc; margin: 6px 0;">
-            <a href="${escapeHtml(personalInfo.contact.linkedin)}" target="_blank" rel="noopener noreferrer" style="color: #6fb6ff; text-decoration: none;">linkedin.com/in/jralex07 ↗</a>
+          <div style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 6px 0;">
+            <a href="${escapeHtml(personalInfo.contact.linkedin)}" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: none;">linkedin.com/in/jralex07 ↗</a>
           </div>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">Professional network & verified achievements</p>
+          <p style="font-size: 0.85rem; color: #64748b; margin: 0;">Professional network & verified achievements</p>
         </div>
 
-        <div style="background: rgba(13, 18, 30, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(111, 182, 255, 0.16); border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.5);">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
           <div style="font-size: 11px; font-family: monospace; color: #64748b; text-transform: uppercase;">Location & Availability</div>
-          <div style="font-size: 1.05rem; font-weight: 800; color: #f0f6fc; margin: 6px 0;">${escapeHtml(personalInfo.contact.location)}</div>
+          <div style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 6px 0;">${escapeHtml(personalInfo.contact.location)}</div>
           <p style="font-size: 0.85rem; color: #10b981; font-weight: 600; margin: 0;">${escapeHtml(personalInfo.contact.status)}</p>
         </div>
       </section>
@@ -884,7 +937,7 @@ export async function prerender() {
     // Generate Route Content
     const innerHtml = `
       <div class="app-container">
-        <a href="#main-content" class="skip-link" style="position: absolute; top: -100px; left: 16px; background: #6fb6ff; color: #05070c; font-weight: 700; padding: 8px 16px; border-radius: 4px; z-index: 9999; text-decoration: none;">Skip to primary content</a>
+        <a href="#main-content" class="skip-link" style="position: absolute; top: -100px; left: 16px; background: #0284c7; color: #fff; padding: 8px 16px; border-radius: 4px; z-index: 9999; text-decoration: none;">Skip to primary content</a>
         ${renderHeader(route.path)}
         <main id="main-content" class="content-wrapper" role="main">
           ${route.renderContent()}
@@ -1034,6 +1087,14 @@ export async function prerender() {
   if (fs.existsSync(llmsFullPublic)) {
     fs.copyFileSync(llmsFullPublic, llmsFullDest);
     console.log('  ✓ Synced llms-full.txt to dist/');
+  }
+
+  // Ensure LICENSE exists in dist
+  const licensePublic = path.resolve(ROOT_DIR, 'LICENSE');
+  const licenseDest = path.resolve(DIST_DIR, 'LICENSE');
+  if (fs.existsSync(licensePublic)) {
+    fs.copyFileSync(licensePublic, licenseDest);
+    console.log('  ✓ Synced LICENSE to dist/');
   }
 
   // Clean up cache

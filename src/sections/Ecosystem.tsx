@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeading } from '../components/SectionHeading';
@@ -17,7 +20,7 @@ export const Ecosystem: React.FC = () => {
       desc: 'Dynamic GPS stream evaluation matching active courier locations to merchant staging bays, reducing idle latency and transit overhead.',
     },
     {
-      color: 'var(--accent-cyan, #6fb6ff)',
+      color: '#0B2D61',
       title: 'Direct Dispatch Confirmation',
       desc: 'End-to-end receipt handover protocol preventing disputed drop-offs and synchronizing merchant ledgers upon verified parcel delivery.',
     },

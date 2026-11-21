@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -46,7 +49,7 @@ const renderWithClickableLinks = (text: string): React.ReactNode => {
         target="_blank"
         rel="noopener noreferrer"
         style={{
-          color: 'var(--accent-cyan, #6fb6ff)',
+          color: 'var(--accent-teal, #0284c7)',
           fontWeight: 600,
           textDecoration: 'underline',
           textUnderlineOffset: '3px',
@@ -71,6 +74,7 @@ const renderWithClickableLinks = (text: string): React.ReactNode => {
 
 const CATEGORIES = [
   'All',
+  'Open-Source Infrastructure',
   'Distributed Ecosystem',
   'E-Commerce',
   'Interactive Web Architecture',
@@ -125,9 +129,22 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ maxWidth: '840px', display: 'flex', flexDirection: 'column', gap: '16px' }}
           >
-            <div className="section-kicker" style={{ width: 'fit-content' }}>
-              <span>[ + ] MISSION MANIFEST // DEPLOYED SYSTEMS</span>
-            </div>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11px',
+                color: 'var(--accent-teal)',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                background: '#e0f2fe',
+                border: '1px solid #bae6fd',
+                padding: '4px 14px',
+                borderRadius: '9999px',
+                width: 'fit-content',
+              }}
+            >
+              PRODUCTION SYSTEMS & CASE STUDIES
+            </span>
 
             <h1
               style={{
@@ -166,7 +183,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
             <div style={{ position: 'relative', maxWidth: '520px', width: '100%' }}>
               <Search
                 size={16}
-                color="var(--accent-cyan)"
+                color="#0284c7"
                 style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }}
               />
               <input
@@ -176,25 +193,24 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
                   width: '100%',
-                  background: 'rgba(13, 18, 30, 0.75)',
-                  border: '1px solid rgba(111, 182, 255, 0.18)',
-                  backdropFilter: 'blur(16px)',
+                  background: '#ffffff',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '9999px',
                   padding: '12px 20px 12px 44px',
                   color: 'var(--text-primary)',
                   fontSize: '13px',
                   fontFamily: 'var(--font-body)',
                   outline: 'none',
-                  boxShadow: 'inset 0 1px 3px rgba(0, 0, 0, 0.5)',
+                  boxShadow: 'var(--shadow-xs)',
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = 'var(--accent-cyan)';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(111, 182, 255, 0.2)';
+                  e.target.style.borderColor = 'var(--accent-teal)';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(2, 132, 199, 0.15)';
                 }}
                 onBlur={(e) => {
-                  e.target.style.borderColor = 'rgba(111, 182, 255, 0.18)';
-                  e.target.style.boxShadow = 'inset 0 1px 3px rgba(0, 0, 0, 0.5)';
+                  e.target.style.borderColor = 'var(--border-subtle)';
+                  e.target.style.boxShadow = 'var(--shadow-xs)';
                 }}
               />
               {searchQuery && (
@@ -227,18 +243,17 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
                     style={{
-                      background: isActive ? 'linear-gradient(135deg, #6fb6ff, #3b82f6)' : 'rgba(13, 18, 30, 0.65)',
-                      border: isActive ? '1px solid #6fb6ff' : '1px solid rgba(111, 182, 255, 0.14)',
-                      color: isActive ? '#05070c' : 'var(--text-secondary)',
+                      background: isActive ? '#121417' : '#ffffff',
+                      border: isActive ? '1px solid #121417' : '1px solid var(--border-subtle)',
+                      color: isActive ? '#ffffff' : 'var(--text-secondary)',
                       borderRadius: '9999px',
                       padding: '8px 18px',
                       fontSize: '12px',
-                      fontWeight: isActive ? 800 : 550,
-                      fontFamily: 'var(--font-mono)',
-                      letterSpacing: '0.03em',
+                      fontWeight: isActive ? 750 : 600,
+                      fontFamily: 'var(--font-heading)',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      boxShadow: isActive ? '0 0 16px rgba(111, 182, 255, 0.4)' : 'none',
+                      boxShadow: isActive ? '0 4px 12px rgba(18, 20, 23, 0.16)' : 'var(--shadow-xs)',
                     }}
                   >
                     {cat}
@@ -257,9 +272,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
             <div
               className="liquid-glass-card"
               style={{
-                background: 'rgba(13, 18, 30, 0.78)',
-                border: '1px solid rgba(111, 182, 255, 0.16)',
-                backdropFilter: 'blur(20px)',
+                background: 'var(--glass-l2-bg)',
                 borderRadius: 'var(--radius-card)',
                 padding: '48px',
                 textAlign: 'center',
@@ -269,8 +282,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                 gap: '12px',
               }}
             >
-              <Search size={32} color="var(--accent-cyan)" />
-              <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>No projects matched your criteria</h3>
+              <Search size={32} color="#94a3b8" />
+              <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)' }}>No projects matched your criteria</h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 Try adjusting your search query or choosing another category filter.
               </p>
@@ -290,7 +303,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px' }}>
               {filteredProjects.map((proj, idx) => {
                 const isExpanded = expandedProjectId === proj.id;
-                const sysId = `SYS // 0${idx + 1}`;
 
                 return (
                   <motion.div
@@ -301,20 +313,14 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                     transition={{ duration: 0.5, delay: (idx % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                     style={{
                       borderRadius: '24px',
-                      background: 'rgba(13, 18, 30, 0.78)',
-                      backdropFilter: 'blur(20px)',
-                      border: proj.isFeatured
-                        ? '1px solid rgba(111, 182, 255, 0.32)'
-                        : '1px solid rgba(111, 182, 255, 0.14)',
-                      boxShadow: proj.isFeatured
-                        ? '0 0 35px rgba(111, 182, 255, 0.08), 0 20px 40px rgba(0, 0, 0, 0.6)'
-                        : '0 12px 30px rgba(0, 0, 0, 0.5)',
-                      padding: 'clamp(20px, 4.5vw, 36px)',
+                      background: '#ffffff',
+                      border: '1px solid var(--border-subtle)',
+                      boxShadow: proj.isFeatured ? 'var(--shadow-md)' : 'var(--shadow-sm)',
+                      padding: 'clamp(18px, 4.5vw, 36px)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '24px',
                       position: 'relative',
-                      overflow: 'hidden',
                     }}
                   >
                     {/* Top Accent Line for Featured */}
@@ -323,10 +329,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                         style={{
                           position: 'absolute',
                           top: 0,
-                          left: 0,
-                          right: 0,
+                          left: '36px',
+                          right: '36px',
                           height: '2px',
-                          background: 'linear-gradient(90deg, transparent, #6fb6ff, transparent)',
+                          background: 'linear-gradient(90deg, transparent, #0284c7, transparent)',
                         }}
                       />
                     )}
@@ -339,24 +345,23 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                             style={{
                               fontFamily: 'var(--font-mono)',
                               fontSize: '11px',
-                              color: 'var(--accent-cyan)',
-                              background: 'rgba(111, 182, 255, 0.1)',
-                              border: '1px solid rgba(111, 182, 255, 0.25)',
+                              color: 'var(--accent-teal)',
+                              background: 'rgba(2, 132, 199, 0.08)',
+                              border: '1px solid rgba(2, 132, 199, 0.22)',
                               padding: '3px 10px',
                               borderRadius: '9999px',
                               fontWeight: 700,
-                              letterSpacing: '0.04em',
                             }}
                           >
-                            {sysId} · {proj.category}
+                            {proj.category}
                           </span>
                           <span
                             style={{
                               fontFamily: 'var(--font-mono)',
                               fontSize: '11px',
                               color: 'var(--text-muted)',
-                              background: 'rgba(7, 10, 17, 0.8)',
-                              border: '1px solid rgba(111, 182, 255, 0.12)',
+                              background: 'var(--bg-inset)',
+                              border: '1px solid var(--border-subtle)',
                               padding: '3px 10px',
                               borderRadius: 'var(--radius-pill)',
                             }}
@@ -393,7 +398,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                             className="btn btn-primary btn-sm"
                             style={{ borderRadius: '9999px', padding: '8px 18px', fontWeight: 700 }}
                           >
-                            <Globe size={13} /> Live Deployment <ExternalLink size={12} />
+                            <Globe size={13} /> {proj.id === 'meta-mantle' ? 'View on pub.dev' : 'Live Deployment'} <ExternalLink size={12} />
                           </a>
                         )}
 
@@ -405,7 +410,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                             className="btn btn-secondary btn-sm"
                             style={{ borderRadius: '9999px', padding: '8px 16px' }}
                           >
-                            {proj.secondaryUrl.label} <ExternalLink size={12} />
+                            {proj.id === 'meta-mantle' ? 'Read Documentation' : proj.secondaryUrl.label} <ExternalLink size={12} />
                           </a>
                         )}
 
@@ -420,7 +425,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                               padding: '8px 16px',
                             }}
                           >
-                            <GithubIcon size={13} /> GitHub Repository
+                            <GithubIcon size={13} /> {proj.id === 'meta-mantle' ? 'Explore GitHub Repository' : 'GitHub Repository'}
                           </a>
                         )}
                       </div>
@@ -433,16 +438,16 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                         gap: '20px',
-                        background: '#070a11',
-                        border: '1px solid rgba(111, 182, 255, 0.12)',
+                        background: 'var(--bg-inset)',
+                        border: '1px solid var(--border-subtle)',
                         borderRadius: '16px',
                         padding: 'clamp(14px, 3.5vw, 22px)',
                       }}
                     >
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--accent-amber, #f59e0b)', fontWeight: 700, letterSpacing: '0.04em' }}>
-                            [ ! ] ARCHITECTURE CHALLENGE
+                          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: '#d97706', fontWeight: 700, textTransform: 'uppercase' }}>
+                            Problem & Architecture Challenge
                           </span>
                         </div>
                         <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
@@ -452,8 +457,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
 
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--accent-emerald, #10b981)', fontWeight: 700, letterSpacing: '0.04em' }}>
-                            [ ✓ ] ENGINEERED INVARIANTS
+                          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: '#059669', fontWeight: 700, textTransform: 'uppercase' }}>
+                            Engineered Solution & Invariants
                           </span>
                         </div>
                         <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
@@ -473,13 +478,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                           gap: '8px',
                           background: 'none',
                           border: 'none',
-                          color: 'var(--accent-cyan)',
+                          color: 'var(--accent-teal)',
                           fontSize: '13px',
                           fontWeight: 700,
-                          fontFamily: 'var(--font-mono)',
+                          fontFamily: 'var(--font-heading)',
                           cursor: 'pointer',
                           padding: '6px 0',
-                          letterSpacing: '0.02em',
                         }}
                       >
                         <Layers size={15} />
@@ -498,9 +502,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                           >
                             <div
                               style={{
-                                background: 'rgba(7, 10, 17, 0.95)',
-                                border: '1px solid rgba(111, 182, 255, 0.18)',
-                                boxShadow: 'inset 0 1px 3px rgba(0, 0, 0, 0.5)',
+                                background: '#ffffff',
+                                border: '1px solid var(--border-subtle)',
+                                boxShadow: 'var(--shadow-xs)',
                                 borderRadius: '16px',
                                 padding: '22px',
                                 display: 'flex',
@@ -508,8 +512,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                                 gap: '14px',
                               }}
                             >
-                              <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)', fontWeight: 700, letterSpacing: '0.06em' }}>
-                                [ SYSTEM SPECIFICATIONS & INVARIANTS ]
+                              <div style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--accent-teal)', fontWeight: 700 }}>
+                                SYSTEM SPECIFICATIONS & GUARANTEES
                               </div>
                               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '12px' }}>
                                 {proj.architectureDetails.map((detail, idx) => (
@@ -523,7 +527,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                                       gap: '10px',
                                     }}
                                   >
-                                    <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>▸</span>
+                                    <span style={{ color: 'var(--accent-teal)', fontWeight: 700 }}>▸</span>
                                     <span>{detail}</span>
                                   </div>
                                 ))}
@@ -535,14 +539,14 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => {
                     </div>
 
                     {/* Technologies Tag Row */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', paddingTop: '16px', borderTop: '1px solid rgba(111, 182, 255, 0.12)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)' }}>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                         {proj.technologies.map((tech) => (
                           <span
                             key={tech}
                             style={{
-                              background: 'rgba(11, 15, 24, 0.8)',
-                              border: '1px solid rgba(111, 182, 255, 0.14)',
+                              background: 'var(--bg-canvas)',
+                              border: '1px solid var(--border-subtle)',
                               color: 'var(--text-secondary)',
                               fontSize: '11px',
                               padding: '4px 12px',

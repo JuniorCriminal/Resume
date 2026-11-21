@@ -18,6 +18,7 @@ LinkedIn: https://www.linkedin.com/in/jralex07/
 
 ## Key Projects & Case Studies
 
+- [MetaMantle — SEO Infrastructure for Flutter Web](https://pub.dev/packages/meta_mantle): Open-source Dart/Flutter framework providing runtime DOM synchronization, pre-rendering build CLI, native Dart SSR, and Multi-View hybrid DOM for Flutter Web. Docs: https://metamantle.alex.runs-on.dev | GitHub: https://github.com/JRalex07/meta_mantle
 - [CloudPower Ecosystem](https://alex.runs-on.dev/projects): Unified 4-tier ecosystem spanning Flutter client apps, FastAPI backend microservices, real-time sync, and operational monitoring.
 - [HimAmrit Shopping Platform](https://himamritshop.in): Production multi-tenant e-commerce system featuring offline sync, resilient state machines, inventory locks, and secure payment processing.
 - [School Landing Platform](https://school.alex.runs-on.dev/): Responsive educational institution web portal with interactive program exploration and accessibility-first architecture.

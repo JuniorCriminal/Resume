@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 export interface TimelineMilestone {
   year: string;
   quarter?: string;

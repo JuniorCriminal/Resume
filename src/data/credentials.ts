@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 export type SpecializationProvider = "Microsoft Learn" | "Tutedude";
 export type SpecializationCategory = "AI & Agents" | "Software Engineering" | "Mobile Architecture" | "Data & Analytics";
 

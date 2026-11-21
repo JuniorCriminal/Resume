@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';

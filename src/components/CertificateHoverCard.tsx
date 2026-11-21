@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Raman Kumar Sharma
+
 import React, { useState } from 'react';
 import {
   ShieldCheck,
@@ -40,8 +43,8 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
           position: 'relative',
           borderRadius: '14px',
           overflow: 'hidden',
-          background: '#070a11',
-          border: '1px solid rgba(111, 182, 255, 0.14)',
+          background: 'var(--bg-canvas)',
+          border: '1px solid var(--border-subtle)',
           aspectRatio: '16 / 11',
           marginBottom: '16px',
         }}
@@ -76,14 +79,13 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
             gap: '5px',
             padding: '4px 10px',
             borderRadius: '9999px',
-            background: 'rgba(11, 15, 24, 0.88)',
+            background: 'rgba(255, 255, 255, 0.92)',
             backdropFilter: 'blur(8px)',
-            border: `1px solid ${isMicrosoft ? 'rgba(111, 182, 255, 0.28)' : 'rgba(192, 132, 252, 0.28)'}`,
+            border: '1px solid rgba(0, 0, 0, 0.08)',
             fontSize: '11px',
-            fontFamily: 'var(--font-mono)',
             fontWeight: 700,
-            color: isMicrosoft ? 'var(--accent-cyan)' : '#c084fc',
-            boxShadow: '0 2px 6px rgba(0,0,0,0.4)',
+            color: isMicrosoft ? '#0078d4' : '#7c3aed',
+            boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
           }}
         >
           <Award size={12} />
@@ -101,9 +103,9 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
               fontWeight: 650,
               padding: '2px 8px',
               borderRadius: '6px',
-              background: 'rgba(111, 182, 255, 0.1)',
-              color: 'var(--accent-cyan)',
-              border: '1px solid rgba(111, 182, 255, 0.2)',
+              background: 'var(--bg-inset)',
+              color: 'var(--text-secondary)',
+              border: '1px solid var(--border-subtle)',
             }}
           >
             {specialization.category}
@@ -157,12 +159,11 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
               key={i}
               style={{
                 fontSize: '11px',
-                fontFamily: 'var(--font-mono)',
                 padding: '2px 8px',
                 borderRadius: '9999px',
-                background: 'rgba(11, 15, 24, 0.8)',
-                color: 'var(--text-secondary)',
-                border: '1px solid rgba(111, 182, 255, 0.12)',
+                background: 'var(--bg-canvas)',
+                color: 'var(--text-muted)',
+                border: '1px solid var(--border-subtle)',
               }}
             >
               {topic}
@@ -181,8 +182,8 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
               justifyContent: 'space-between',
               padding: '6px 10px',
               borderRadius: '8px',
-              background: 'rgba(7, 10, 17, 0.85)',
-              border: '1px solid rgba(111, 182, 255, 0.16)',
+              background: 'var(--bg-inset)',
+              border: '1px solid var(--border-subtle)',
               fontSize: '11px',
               fontFamily: 'var(--font-mono)',
               color: 'var(--text-secondary)',
@@ -194,7 +195,7 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               ID: {specialization.credentialId}
             </span>
-            <span style={{ marginLeft: '8px', color: copied ? 'var(--accent-emerald)' : 'var(--text-muted)' }}>
+            <span style={{ marginLeft: '8px', color: copied ? '#059669' : 'var(--text-muted)' }}>
               {copied ? <Check size={12} /> : <Copy size={12} />}
             </span>
           </div>
